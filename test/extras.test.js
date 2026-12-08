@@ -38,10 +38,10 @@ test('podsjetnik za novi termin: najkraći rok među uslugama', () => {
 });
 
 test('poklon bon: kod, upis koda i rok', () => {
-  assert.match(newCode(), /^BSB-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/);
-  assert.equal(normalizeCode('bsb 7k2m q9xa'), 'BSB-7K2M-Q9XA');
-  assert.equal(normalizeCode('7K2MQ9XA'), 'BSB-7K2M-Q9XA');
-  assert.equal(normalizeCode('BSB-7K2M'), '');
+  assert.match(newCode(), /^SP-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/);
+  assert.equal(normalizeCode('sp 7k2m q9xa'), 'SP-7K2M-Q9XA');
+  assert.equal(normalizeCode('7K2MQ9XA'), 'SP-7K2M-Q9XA');
+  assert.equal(normalizeCode('SP-7K2M'), '');
   assert.equal(addMonths('2026-10-07', 12), '2027-10-07');
   assert.equal(addMonths('2027-01-31', 1), '2027-02-28');
 });
@@ -54,10 +54,10 @@ test('recenzija: ime i početno slovo prezimena', () => {
 });
 
 test('bon: poruka s podacima za uplatu ide na kupčev WhatsApp', () => {
-  const v = { buyer_name: 'Ana Primjer', buyer_phone: '063 222 333', amount: '50.00', code: 'BSB-7K2M-Q9XA' };
+  const v = { buyer_name: 'Ana Primjer', buyer_phone: '063 222 333', amount: '50.00', code: 'SP-7K2M-Q9XA' };
   const msg = bankMessage(v, 'Broj računa: 1234');
   assert.match(msg, /^Bok Ana, hvala na narudžbi poklon bona od 50 KM!/);
-  assert.match(msg, /Broj računa: 1234\nIznos: 50 KM\nOpis plaćanja: Poklon bon BSB-7K2M-Q9XA/);
+  assert.match(msg, /Broj računa: 1234\nIznos: 50 KM\nOpis plaćanja: Poklon bon SP-7K2M-Q9XA/);
   assert.ok(bankWhatsApp(v, 'x').startsWith('https://wa.me/38763222333?text=Bok%20Ana'));
   assert.equal(bankWhatsApp({ ...v, buyer_phone: '' }, 'x'), '');
 });

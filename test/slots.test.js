@@ -1,9 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { daySlots, combine } from '../server/slots.js';
-import { DEFAULT_SETTINGS } from '../server/defaults.js';
-
-const { hours, rules } = DEFAULT_SETTINGS;
+// Testovi provjeravaju logiku termina na stalnom rasporedu (s pauzom), neovisno o zadanim postavkama salona.
+const day = { open: '08:30', close: '20:30', breakFrom: '12:30', breakTo: '16:30' };
+const hours = { 0: null, 1: day, 2: day, 3: day, 4: day, 5: day, 6: { open: '08:30', close: '16:30' } };
+const rules = { minNoticeHours: 2, maxDaysAhead: 60, cancelHours: 24, autoConfirm: false, allowMultiple: true, bufferMin: 0 };
 const now = { date: '2026-10-05', min: 8 * 60 }; // ponedjeljak 08:00
 const hm = (s) => s.map((m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`);
 

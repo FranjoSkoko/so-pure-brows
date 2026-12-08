@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import { computeStats, chartMonths, monthlySeries, openMinutes, lateCancel, bookingsCsv } from '../server/stats.js';
 import { DEFAULT_SETTINGS } from '../server/defaults.js';
 
-const { hours, rules } = DEFAULT_SETTINGS;
+const { rules } = DEFAULT_SETTINGS;
+// Stalni raspored s pauzom, neovisno o zadanim postavkama salona
+const day = { open: '08:30', close: '20:30', breakFrom: '12:30', breakTo: '16:30' };
+const hours = { 0: null, 1: day, 2: day, 3: day, 4: day, 5: day, 6: { open: '08:30', close: '16:30' } };
 const now = { date: '2026-10-15', min: 12 * 60 }; // četvrtak 12:00
 const henna = { id: 'henna', name: 'Henna', price: 25, duration: 30 };
 const sminka = { id: 'sminkanje', name: 'Šminkanje', price: 60, duration: 60 };
