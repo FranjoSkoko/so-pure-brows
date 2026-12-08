@@ -63,7 +63,7 @@ h1 em, h2 em, h3 em { font-style: italic; color: inherit; }
   .sp-hero { min-height: auto; }
   .sp-hero .inner { grid-template-columns: minmax(0, 1fr); padding-top: 40px; }
   .sp-hero .art { order: -1; max-width: 420px; width: 100%; margin: 0 auto; aspect-ratio: 16 / 10; }
-  .sp-hero .art .ring { display: none; }
+  .sp-hero .art .ring, .sp-hero .art .phi { display: none; }
   .sp-hero .scroll-hint { display: none; }
 }
 
@@ -159,3 +159,23 @@ h1 em, h2 em, h3 em { font-style: italic; color: inherit; }
 @media (max-width: 520px) { .sp-footer .cols { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .sp-nav, .menu-btn span { transition: none; } }
 .ratio svg { width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto; }
+
+/* Obrva na prvom ekranu: linije mjerenja pa obrva */
+.brow-art .g { opacity: 0; animation: sp-fade .8s ease forwards .2s; }
+.brow-art .b { clip-path: inset(0 100% 0 0); animation: sp-wipe 1.4s cubic-bezier(.6, 0, .2, 1) forwards .7s; }
+@keyframes sp-fade { to { opacity: .8; } }
+@keyframes sp-wipe { to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .brow-art .g, .brow-art .b { animation: none; opacity: .8; clip-path: none; } }
+/* Pojavljivanje sekcija */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+/* Radovi dok ih nema */
+.works-ph { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+#ba-list .works-ph { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.works-ph .tile { aspect-ratio: 3 / 4; background: var(--black); border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: var(--grey); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; }
+#ba-list .works-ph .tile { aspect-ratio: 4 / 3; }
+.works-ph .tile img { width: 40%; height: auto; opacity: .85; }
+.works-ph .works-empty { grid-column: 1 / -1; margin-top: 6px; }
+@media (max-width: 600px) { .works-ph, #ba-list .works-ph { grid-template-columns: minmax(0, 1fr); } .works-ph .tile:nth-child(n+2) { display: none; } }
+.looks > .works-ph, .ba-list > .works-ph { grid-column: 1 / -1; }

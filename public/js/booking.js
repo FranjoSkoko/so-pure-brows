@@ -534,8 +534,9 @@ function renderWorks(lookUploads = [], browUploads = []) {
   $('#ba-list').innerHTML = brows.map((_, n) => `<div class="ba"${hide('obrve', n)}>${workHtml('obrve', 2 * n, '<span class="tag">Prije</span>')}${workHtml('obrve', 2 * n + 1, '<span class="tag after">Poslije</span>')}</div>`).join('');
   $('#looks').innerHTML = lbGroups.lookovi.map((_, i) => workHtml('lookovi', i).replace('<button', `<button${hide('lookovi', i)}`)).join('');
   // Dok nema radova, umjesto prazne mreže ide kratka poruka
-  if (!brows.length) $('#ba-list').innerHTML = '<p class="works-empty">Prvi radovi uskoro. Pratite ih i na Instagramu.</p>';
-  if (!lbGroups.lookovi.length) $('#looks').innerHTML = '<p class="works-empty">Fotografije radova uskoro.</p>';
+  const soon = (n, text) => `<div class="works-ph">${'<div class="tile"><img src="/assets/logo/sopure_obrva.svg" alt="" width="120" height="24"><span>Uskoro</span></div>'.repeat(n)}<p class="works-empty">${text}</p></div>`;
+  if (!brows.length) $('#ba-list').innerHTML = soon(2, 'Prve fotografije prije i poslije dolaze uskoro.');
+  if (!lbGroups.lookovi.length) $('#looks').innerHTML = soon(3, 'Fotografije radova dolaze uskoro.');
   for (const [group, list] of [['obrve', '#ba-list'], ['lookovi', '#looks']]) {
     const btn = $(`[data-more="${group}"]`);
     btn.hidden = !$(`${list} > [hidden]`);

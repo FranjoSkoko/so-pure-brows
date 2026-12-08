@@ -5,7 +5,6 @@ Pokreni iz korijena projekta:  python3 scripts/stranice/build.py
 Mijenjaj tekst ovdje, ne u public/*.html, jer se te datoteke prepišu.
 """
 import math
-import random
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -24,78 +23,64 @@ NAV = [
 ]
 
 
-def hair_brow(width=520, height=260, seed=7, color="#E6B1A5", n=170):
-    """Obrva od pojedinačnih dlačica (crtež kao microblading)."""
-    rnd = random.Random(seed)
-    x0, x1 = 40, width - 30
-    base = height * 0.72
+PEAK = 0.618  # najviša točka obrve dijeli dužinu u omjeru zlatnog reza
 
-    def centre(t):
-        # glava dolje lijevo, luk na oko 2/3, rep se spušta
-        peak = 0.64
-        lift = height * 0.36
-        if t <= peak:
-            y = base - lift * math.sin(t / peak * math.pi / 2) ** 1.1
-        else:
-            u = (t - peak) / (1 - peak)
-            y = base - lift * (1 - 0.62 * u ** 1.4)
-        return x0 + (x1 - x0) * t, y
 
-    def thick(t):
-        return 62 * (1 - t) ** 0.75 + 5
+BROW_D = (  # obrva u okviru 440 × 106: zaobljena glava, luk na 0,618 širine, šiljasti rep
+    "M2 92C0 72 22 58 62 51C140 37 226 9 272 6C324 3 398 38 440 80"
+    "C396 54 334 31 284 30C228 31 142 62 74 88C42 99 4 108 2 92Z"
+)
 
-    paths = []
-    for i in range(n):
-        t = (i + rnd.random()) / n
-        cx, cy = centre(t)
-        th = thick(t)
-        off = (rnd.random() - 0.35) * th
-        sx, sy = cx + rnd.uniform(-3, 3), cy + off * 0.6 + th * 0.35
-        # smjer dlačice: na glavi gotovo okomito, na luku dijagonalno, na repu prema dolje desno
-        if t < 0.12:
-            ang = math.radians(rnd.uniform(62, 82))
-        elif t < 0.64:
-            ang = math.radians(rnd.uniform(26, 44) - (t - 0.12) * 20)
-        else:
-            ang = math.radians(rnd.uniform(-14, 4) - (t - 0.64) * 40)
-        length = max(16, th * rnd.uniform(1.1, 1.6))
-        ex, ey = sx + math.cos(ang) * length, sy - math.sin(ang) * length
-        mx, my = (sx + ex) / 2 + rnd.uniform(-4, 4), (sy + ey) / 2 - rnd.uniform(1, 6)
-        w = rnd.uniform(1.1, 2.1)
-        op = rnd.uniform(0.55, 1)
-        paths.append(
-            f'<path d="M{sx:.1f} {sy:.1f}Q{mx:.1f} {my:.1f} {ex:.1f} {ey:.1f}" stroke-width="{w:.2f}" opacity="{op:.2f}"/>'
-        )
+
+def brow_path(x0, x1, base, lift, thick):
+    """Obrva skalirana na širinu x0–x1; base je donji rub glave, lift visina luka."""
+    sx = (x1 - x0) / 440
+    sy = (lift + thick) / 100
+    return f'{BROW_D}" transform="translate({x0} {base - 104 * sy:.1f}) scale({sx:.4f} {sy:.4f})'
+
+
+def hero_art():
+    x0, x1 = 40, 480
+    xp = x0 + (x1 - x0) * PEAK
+    d = brow_path(x0, x1, 230, 82, 34)
+    guides = "".join(
+        f'<line class="g" x1="{x:.0f}" y1="70" x2="{x:.0f}" y2="290" stroke="#9C9A99" stroke-dasharray="2 6"/>'
+        for x in (x0, xp, x1)
+    )
     return (
-        f'<svg viewBox="0 0 {width} {height}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'
-        f'<g fill="none" stroke="{color}" stroke-linecap="round">{"".join(paths)}</g></svg>'
+        '<svg class="brow-art" viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'
+        f'{guides}<line class="g" x1="{x0}" y1="290" x2="{x1}" y2="290" stroke="#9C9A99" stroke-width=".8"/>'
+        f'<path class="b" d="{d}" fill="#E6B1A5"/></svg>'
     )
 
 
-HERO_BROW = hair_brow()
-SMALL_BROW = hair_brow(width=420, height=200, seed=3, n=110)
+HERO_BROW = hero_art()
+SMALL_BROW = (
+    '<svg viewBox="0 0 420 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'
+    f'<path d="{brow_path(20, 400, 140, 70, 28)}" fill="#E6B1A5"/></svg>'
+)
 
 
 def ratio_svg():
     """Obrva s oznakama početka, luka i kraja (mjerenje prema zlatnom rezu)."""
-    inner = hair_brow(width=420, height=200, seed=3, n=110)
-    inner = inner[inner.index("<g "):inner.rindex("</svg>")]
-    x0, x1 = 40, 390
-    xp = x0 + (x1 - x0) * 0.64
+    x0, x1 = 30, 410
+    xp = x0 + (x1 - x0) * PEAK
+    d = brow_path(x0, x1, 170, 74, 30)
     lines = "".join(
-        f'<line x1="{x:.0f}" y1="20" x2="{x:.0f}" y2="214" stroke="#9C9A99" stroke-dasharray="3 5"/>'
+        f'<line x1="{x:.0f}" y1="40" x2="{x:.0f}" y2="214" stroke="#9C9A99" stroke-dasharray="3 5"/>'
         f'<text x="{x:.0f}" y="238" text-anchor="middle">{t}</text>'
         for x, t in ((x0, "početak"), (xp, "luk"), (x1, "kraj"))
     )
     arrows = (
-        f'<line x1="{x0}" y1="262" x2="{xp:.0f}" y2="262" stroke="#C98B7F"/>'
-        f'<line x1="{xp:.0f}" y1="262" x2="{x1}" y2="262" stroke="#C98B7F"/>'
-        f'<text x="{(x0 + xp) / 2:.0f}" y="284" text-anchor="middle" font-style="italic">1,618</text>'
-        f'<text x="{(xp + x1) / 2:.0f}" y="284" text-anchor="middle" font-style="italic">1</text>'
+        f'<line x1="{x0}" y1="262" x2="{x1}" y2="262" stroke="#C98B7F"/>'
+        f'<line x1="{xp:.0f}" y1="256" x2="{xp:.0f}" y2="268" stroke="#C98B7F"/>'
+        f'<text x="{(x0 + xp) / 2:.0f}" y="286" text-anchor="middle" font-style="italic">1,618</text>'
+        f'<text x="{(xp + x1) / 2:.0f}" y="286" text-anchor="middle" font-style="italic">1</text>'
     )
     return (
-        '<svg viewBox="0 0 430 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Obrva s oznakama početka, luka i kraja u omjeru zlatnog reza">'
-        f'<g font-family="Cormorant Garamond, Georgia, serif" font-size="17" fill="#6E6763">{lines}{arrows}</g>{inner}</svg>'
+        '<svg viewBox="0 0 440 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Obrva s oznakama početka, luka i kraja u omjeru zlatnog reza">'
+        f'<g font-family="Cormorant Garamond, Georgia, serif" font-size="17" fill="#6E6763">{lines}{arrows}</g>'
+        f'<path d="{d}" fill="#E6B1A5"/></svg>'
     )
 
 
@@ -166,6 +151,13 @@ MENU_JS = """  <script>
       nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
       document.getElementById('year').textContent = new Date().getFullYear();
+      // Sekcije se lagano pojave kad dođu na ekran
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var io = new IntersectionObserver(function (list) {
+          list.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        document.querySelectorAll('main > .sec > .wrap, main > .cta-band').forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+      }
     })();
   </script>"""
 
