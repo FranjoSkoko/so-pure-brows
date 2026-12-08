@@ -265,6 +265,8 @@ export async function initDb() {
   // Kontakt email je opet Gmail (info@ na domeni ostaje samo rezerva); ručno upisana druga adresa se ne dira
   await q(`UPDATE settings SET value = json_set(value, '$.email', $1) WHERE key = 'business' AND lower(json_extract(value, '$.email')) = $2`,
     [DEFAULT_SETTINGS.business.email, 'info@sopurebrows.com']);
+  // Naziv tretmana (PhiBrows) se po pravilima akademije ne smije koristiti kao naziv usluge; ručno promijenjen naziv se ne dira
+  await q(`UPDATE services SET name = 'Microblading' WHERE id = 'microblading' AND name = 'PhiBrows microblading'`);
   await fixAdminClients();
 }
 

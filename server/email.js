@@ -216,7 +216,7 @@ function renderHtml({ subject, lines }, business) {
 <tr><td align="center" style="padding:32px 32px 8px"><img src="${base}${LOGO_PATH}" width="240" alt="so pure brows" style="display:block;width:240px;max-width:80%;height:auto"></td></tr>
 <tr><td style="padding:24px 32px 8px">${body}</td></tr>
 <tr><td style="padding:16px 32px 32px;border-top:1px solid #E3DBD4;font-size:12px;line-height:1.7;color:#6E6763;text-align:center">
-so pure brows · Microblading · PhiBrows · ${escHtml(business.city)}<br>${a(telHref(business.phone), business.phone, muted)} · ${a(business.instagramUrl, business.instagram, muted)}
+so pure brows · Microblading · ${escHtml(business.city)}<br>${a(telHref(business.phone), business.phone, muted)} · ${a(business.instagramUrl, business.instagram, muted)}
 </td></tr></table></td></tr></table></body></html>`;
 }
 
@@ -233,7 +233,7 @@ function renderText({ lines }, business) {
     if (l.button) return `${l.button}: ${l.href}`;
     return '';
   }).join('\n\n');
-  return `${t}\n\n—\nso pure brows · Microblading · PhiBrows · ${business.city}\n${business.phone} · ${business.instagram}`;
+  return `${t}\n\n—\nso pure brows · Microblading · ${business.city}\n${business.phone} · ${business.instagram}`;
 }
 
 export function buildCustom(subject, lines, business) {

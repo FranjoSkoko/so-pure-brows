@@ -69,7 +69,7 @@ app.get(['/r', '/booking'], (req, res) => {
   res.redirect(302, `/rezerviraj${qs.size ? `?${qs}` : ''}`);
 });
 // Stranice weba. WhatsApp, Instagram i Facebook za pregled linka traže punu adresu slike i stranice.
-const PAGES = { '/': 'index', '/phibrows': 'phibrows', '/usluge': 'usluge', '/njega': 'njega', '/o-meni': 'o-meni', '/radovi': 'radovi', '/kontakt': 'kontakt', '/rezerviraj': 'rezerviraj' };
+const PAGES = { '/': 'index', '/microblading': 'microblading', '/usluge': 'usluge', '/njega': 'njega', '/o-meni': 'o-meni', '/radovi': 'radovi', '/kontakt': 'kontakt', '/rezerviraj': 'rezerviraj' };
 const PAGE_HTML = Object.fromEntries(Object.values(PAGES).map((n) => [n, fs.readFileSync(path.join(PUBLIC, `${n}.html`), 'utf8')]));
 for (const [route, name] of Object.entries(PAGES)) {
   const routes = route === '/' ? ['/', '/index.html'] : [route, `${route}.html`];

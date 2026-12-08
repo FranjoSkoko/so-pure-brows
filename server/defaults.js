@@ -2,7 +2,7 @@
 
 // Početne usluge za so pure brows. Cijene i trajanja su okvirni dok ih Iva ne potvrdi u administraciji.
 export const DEFAULT_SERVICES = [
-  { id: 'microblading', category: 'BROWS', name: 'PhiBrows microblading', description: 'Ručno crtanje obrva dlaka po dlaka, prema obliku lica (zlatni rez). Uključuje konzultacije i dizajn obrva.', price: 400, duration: 150, slot_step: 30 },
+  { id: 'microblading', category: 'BROWS', name: 'Microblading', description: 'Ručno crtanje obrva dlaka po dlaka, prema obliku lica (zlatni rez). Uključuje konzultacije i dizajn obrva.', price: 400, duration: 150, slot_step: 30 },
   { id: 'korekcija', category: 'BROWS', name: 'Korekcija', description: 'Dorada dlačica i boje kad koža zacijeli, obično mjesec do mjesec i pol nakon prvog tretmana.', price: 100, duration: 90, slot_step: 30 },
   { id: 'osvjezenje', category: 'BROWS', name: 'Osvježenje obrva', description: 'Kad boja izblijedi, osvježe se dlačice i boja.', price: 250, duration: 120, slot_step: 30 },
   { id: 'konzultacije', category: 'FACE', name: 'Konzultacije', description: 'Razgovor i dizajn oblika obrva prije odluke o tretmanu.', price: 0, duration: 30, slot_step: 30 },
