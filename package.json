@@ -1,0 +1,26 @@
+{
+  "name": "so-pure-brows",
+  "version": "1.0.0",
+  "private": true,
+  "description": "so pure brows – online rezervacije termina",
+  "type": "module",
+  "main": "server/index.js",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "compression": "^1.8.1",
+    "express": "^4.22.3",
+    "nodemailer": "^10.0.15",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "pg": "^8.23.1"
+  }
+}

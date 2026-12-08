@@ -1,0 +1,48 @@
+<div class="booking" id="booking">
+          <ol class="steps" id="steps">
+            <li data-step="1" class="active">1 · Usluga</li>
+            <li data-step="2">2 · Datum i vrijeme</li>
+            <li data-step="3">3 · Vaši podaci</li>
+          </ol>
+
+          <div class="step-panel" data-panel="1">
+            <div id="svc-list"><p class="empty">Učitavanje…</p></div>
+            <div class="summary-bar">
+              <div class="total" id="svc-total">Odaberite uslugu</div>
+              <button class="btn" id="to-step-2" disabled>Dalje</button>
+            </div>
+          </div>
+
+          <div class="step-panel" data-panel="2" hidden>
+            <div class="cal" id="cal"></div>
+            <div id="slots-wrap"></div>
+            <div id="wl-box"></div>
+            <div class="step-actions">
+              <button class="btn-link" data-back="1">Natrag na usluge</button>
+              <button class="btn" id="to-step-3" disabled>Dalje</button>
+            </div>
+          </div>
+
+          <div class="step-panel" data-panel="3" hidden>
+            <div class="recap" id="recap"></div>
+            <form id="booking-form" class="form-grid" novalidate>
+              <div class="field"><label for="f-name">Ime i prezime</label><input id="f-name" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="f-phone">Broj mobitela</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+387 6x xxx xxx" required></div>
+              <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+              <div class="field"><label for="f-note">Napomena (nije obavezno)</label><textarea id="f-note" name="note" maxlength="500" placeholder="npr. prigoda, želje, alergije"></textarea></div>
+              <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <label class="check"><input type="checkbox" name="consent" id="f-consent" required><span>Slažem se s obradom osobnih podataka u svrhu rezervacije termina. <a href="/privatnost" target="_blank">Više o privatnosti</a></span></label>
+              <label class="check"><input type="checkbox" name="remember" id="f-remember" checked><span>Zapamti moje podatke na ovom uređaju</span></label>
+              <p class="notice" id="confirm-note">Termin je potvrđen kad vam Iva odgovori emailom.</p>
+              <p class="error" id="form-error" role="alert" hidden></p>
+              <div class="step-actions">
+                <button type="button" class="btn-link" data-back="2">Natrag na termine</button>
+                <button class="btn" type="submit" id="submit-btn">Pošaljite zahtjev</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="step-panel" data-panel="done" hidden>
+            <div class="done-box" id="done-box"></div>
+          </div>
+        </div>
