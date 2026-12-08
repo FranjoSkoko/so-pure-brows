@@ -74,12 +74,12 @@ def ratio_svg():
     arrows = (
         f'<line x1="{x0}" y1="262" x2="{x1}" y2="262" stroke="#C98B7F"/>'
         f'<line x1="{xp:.0f}" y1="256" x2="{xp:.0f}" y2="268" stroke="#C98B7F"/>'
-        f'<text x="{(x0 + xp) / 2:.0f}" y="286" text-anchor="middle" font-style="italic">1,618</text>'
-        f'<text x="{(xp + x1) / 2:.0f}" y="286" text-anchor="middle" font-style="italic">1</text>'
+        f'<text x="{(x0 + xp) / 2:.0f}" y="286" text-anchor="middle">1,618</text>'
+        f'<text x="{(xp + x1) / 2:.0f}" y="286" text-anchor="middle">1</text>'
     )
     return (
         '<svg viewBox="0 0 440 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Obrva s oznakama početka, luka i kraja u omjeru zlatnog reza">'
-        f'<g font-family="Cormorant Garamond, Georgia, serif" font-size="17" fill="#6E6763">{lines}{arrows}</g>'
+        f'<g font-family="Hanken Grotesk, sans-serif" font-size="17" fill="#6E6763">{lines}{arrows}</g>'
         f'<path d="{d}" fill="#E6B1A5"/></svg>'
     )
 
@@ -217,7 +217,7 @@ def page(slug, title, desc, active, body):
   <link rel="icon" href="/assets/logo/favicon_32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/logo/apple_touch_icon_180.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/site.css">
 </head>
@@ -316,7 +316,8 @@ HOME = f"""    <section class="sp-hero">
       <div class="wrap split rev">
         <div>
           <span class="label">O meni</span>
-          <h2>Bok, ja sam <em>Iva.</em></h2>
+          <h2>Iva Šaravanja</h2>
+          <p class="note" style="letter-spacing:.2em;text-transform:uppercase;margin-top:-6px">PhiBrows Artist · Široki Brijeg</p>
           <p class="intro">Certificirana sam PhiBrows Artist od prosinca 2026. i jedina u Širokom Brijegu s tim nazivom.</p>
           <a class="more-link" href="/o-meni">Više o meni</a>
         </div>
@@ -442,7 +443,7 @@ USLUGE = f"""{page_hero("Usluge", "Usluge i cijene", "Usluge <em>i cijene</em>",
     <section class="sec white" id="usluge">
       <div class="wrap">
         <span class="label">Cjenik</span>
-        <h2>Cjenik <em>usluga</em></h2>
+        <h2>Cijene</h2>
         <div class="price-list" id="price-list"><p class="empty">Učitavanje…</p></div>
         <p class="note" style="margin-top:18px">Cijene su u konvertibilnim markama (KM).</p>
       </div>
@@ -567,7 +568,7 @@ NJEGA = f"""{page_hero("Njega", "Njega", "Njega <em>nakon tretmana</em>", "Kako 
 
 {cta("Vrijeme je <em>za korekciju?</em>", "Korekciju rezervirate online, kad obrve zacijele.", secondary=("/usluge", "Usluge i cijene"))}"""
 
-O_MENI = f"""{page_hero("O meni", "O meni", "Bok, ja sam <em>Iva.</em>", "Iva Šaravanja, PhiBrows Artist iz Širokog Brijega.")}
+O_MENI = f"""{page_hero("O meni", "O meni", "Iva Šaravanja", "PhiBrows Artist iz Širokog Brijega.")}
 
     <section class="sec">
       <div class="wrap split">
@@ -665,11 +666,11 @@ KONTAKT = f"""{page_hero("Kontakt", "Kontakt", "Kontakt <em>i lokacija</em>", "S
       </div>
     </section>
 
-    <section class="sec on-black bg-dark on-dark contact-page" id="kontakt">
+    <section class="sec contact-page" id="kontakt">
       <div class="wrap contact-grid">
         <div class="contact-head">
           <span class="label">Kontakt</span>
-          <h2>Vidimo <em>se uskoro</em></h2>
+          <h2>Adresa i radno vrijeme</h2>
         </div>
         <ul class="contact-list" id="contact-list"></ul>
         <a class="map-wrap" id="map-link" data-route target="_blank" rel="noopener" aria-label="Otvori upute do salona u Google kartama">
@@ -699,7 +700,7 @@ KONTAKT = f"""{page_hero("Kontakt", "Kontakt", "Kontakt <em>i lokacija</em>", "S
 
 {cta("Rezervirajte <em>online</em>", "Odaberite uslugu i vrijeme koje vam odgovara.")}"""
 
-REZERVIRAJ = f"""{page_hero("Rezerviraj", "Rezervacija", "Rezervirajte <em>svoj termin</em>", "Odaberite uslugu, dan i vrijeme. Potvrdu dobivate emailom.")}
+REZERVIRAJ = f"""{page_hero("Rezerviraj", "Rezervacija", "Online rezervacija", "Odaberite uslugu, dan i vrijeme. Potvrdu dobivate emailom.")}
 
     <section class="sec white sp-booking" id="rezervacija">
       <div class="wrap">
