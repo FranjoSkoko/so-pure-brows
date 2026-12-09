@@ -24,8 +24,8 @@ h1 em, h2 em, h3 em { font-style: italic; color: inherit; }
 
 /* Zaglavlje */
 .sp-header { position: sticky; top: 0; z-index: 30; background: rgba(28, 26, 26, .97); color: var(--cream); }
-.sp-header .bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; height: 72px; max-width: 1200px; margin: 0 auto; padding: 0 var(--pad); }
-.sp-header .logo img { height: 37px; width: auto; }
+.sp-header .bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; height: 84px; max-width: 1200px; margin: 0 auto; padding: 0 var(--pad); }
+.sp-header .logo img { height: 60px; width: auto; display: block; }
 .sp-nav { display: flex; align-items: center; gap: 26px; }
 .sp-nav a { color: var(--cream); text-decoration: none; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; padding: 8px 0; border-bottom: 1px solid transparent; }
 .sp-nav a:hover, .sp-nav a[aria-current="page"] { color: var(--powder); border-bottom-color: var(--powder); }
@@ -35,7 +35,7 @@ h1 em, h2 em, h3 em { font-style: italic; color: inherit; }
 .menu-btn span { display: block; height: 1.5px; background: currentColor; margin: 6px 0; transition: transform .25s, opacity .25s; }
 @media (max-width: 960px) {
   .menu-btn { display: block; }
-  .sp-nav { position: fixed; inset: 72px 0 0 0; background: var(--black); flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; padding: 24px var(--pad) 40px; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: opacity .25s, transform .25s, visibility .25s; overflow-y: auto; }
+  .sp-nav { position: fixed; inset: 84px 0 0 0; background: var(--black); flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; padding: 24px var(--pad) 40px; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: opacity .25s, transform .25s, visibility .25s; overflow-y: auto; }
   .sp-nav a { font-family: 'Marcellus', Georgia, serif; font-size: 30px; letter-spacing: 0; text-transform: none; font-style: italic; width: 100%; padding: 12px 0; border-bottom: 1px solid #333; }
   .sp-nav a.btn { margin-top: 24px; font-family: 'Hanken Grotesk', sans-serif; font-style: normal; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; justify-content: center; }
   body.menu-open .sp-nav { transform: none; opacity: 1; visibility: visible; }
@@ -46,7 +46,7 @@ h1 em, h2 em, h3 em { font-style: italic; color: inherit; }
 }
 
 /* Prvi ekran početne: od ruba do ruba */
-.sp-hero { position: relative; background: var(--black); color: var(--cream); min-height: calc(100svh - 72px); display: grid; align-items: center; overflow: hidden; }
+.sp-hero { position: relative; background: var(--black); color: var(--cream); min-height: calc(100svh - 84px); display: grid; align-items: center; overflow: hidden; }
 .sp-hero .inner { position: relative; z-index: 2; width: 100%; max-width: 1200px; margin: 0 auto; padding: clamp(48px, 8vw, 96px) var(--pad); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
 .sp-hero h1 { font-size: clamp(44px, 6.4vw, 84px); line-height: 1.02; margin: 18px 0 22px; font-style: italic; }
 .sp-hero .lead { font-size: clamp(16px, 1.5vw, 19px); color: #D9D1CB; max-width: 34em; font-weight: 300; }
@@ -253,3 +253,7 @@ main { counter-reset: sek; }
 .video-fig { margin: 0; justify-self: center; width: 100%; max-width: 320px; }
 .video-fig video { display: block; width: 100%; height: auto; aspect-ratio: 320 / 568; background: var(--black); }
 #about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* Jedna slika u galeriji stoji u sredini */
+.looks:has(> .work:only-child) { display: flex; justify-content: center; }
+.looks > .work:only-child { width: min(360px, 100%); }

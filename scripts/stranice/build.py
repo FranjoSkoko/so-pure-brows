@@ -94,7 +94,7 @@ def header(active):
     )
     return f"""  <header class="sp-header">
     <div class="bar">
-      <a class="logo" href="/" aria-label="so pure brows, početna"><img src="/assets/logo/sopure_logo_svijetli_zaglavlje.svg" alt="so pure brows" width="106" height="37"></a>
+      <a class="logo" href="/" aria-label="so pure brows, početna"><img src="/assets/logo/sopure_logo_svijetli_usko.svg" alt="so pure brows, Iva Šaravanja" width="138" height="60"></a>
       <nav class="sp-nav" id="sp-nav" aria-label="Glavni izbornik">
 {links}
         <a class="btn btn-small" href="/rezerviraj"{" aria-current=\"page\"" if active == "/rezerviraj" else ""}>Rezerviraj</a>
