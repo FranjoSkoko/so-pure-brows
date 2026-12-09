@@ -321,7 +321,7 @@ HOME = f"""    <section class="sp-hero">
           <p class="intro">Certificirana sam PhiBrows Artist od prosinca 2026. i jedina u Širokom Brijegu s tim nazivom.</p>
           <a class="more-link" href="/o-meni">Više o meni</a>
         </div>
-        <figure class="figure"><img src="/assets/photos/certifikat.jpg" alt="Certifikat PhiBrows Artist na ime Iva Šaravanja" width="1200" height="855" loading="lazy"></figure>
+        <figure class="figure"><img src="/assets/photos/edukacija_certifikat.jpg" alt="Iva Šaravanja s certifikatom nakon edukacije" width="1200" height="900" loading="lazy"></figure>
       </div>
     </section>
 
@@ -589,7 +589,19 @@ O_MENI = f"""{page_hero("O meni", "O meni", "Iva Šaravanja", "PhiBrows Artist i
           <h2>PhiBrows <em>Artist</em></h2>
           <p class="intro">Naziv se dobiva nakon završene edukacije. Radim samo s odobrenim alatima i pigmentima.</p>
         </div>
-        <figure class="figure"><img src="/assets/photos/certifikat.jpg" alt="Certifikat PhiBrows Artist na ime Iva Šaravanja" width="1200" height="855" loading="lazy"></figure>
+        <figure class="figure"><img src="/assets/photos/edukacija_certifikat.jpg" alt="Iva Šaravanja s certifikatom nakon edukacije" width="1200" height="900" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap split">
+        <div>
+          <span class="label">S edukacije</span>
+          <h2>Prvi rad, <em>dlaka po dlaka</em></h2>
+          <p class="intro">Ovako je izgledao moj prvi rad na edukaciji, uz mentoricu koja prati svaki potez.</p>
+          <a class="more-link" href="/radovi">Pogledajte prije i poslije</a>
+        </div>
+        <figure class="video-fig"><video src="/assets/video/edukacija.mp4" poster="/assets/video/edukacija_poster.jpg" width="320" height="568" autoplay muted loop playsinline preload="metadata" aria-label="Iva radi microblading na edukaciji"></video></figure>
       </div>
     </section>
 
@@ -608,6 +620,19 @@ O_MENI = f"""{page_hero("O meni", "O meni", "Iva Šaravanja", "PhiBrows Artist i
 {cta("Upoznajmo se <em>na konzultacijama</em>", "Pogledat ćemo vaše obrve i dogovoriti oblik i boju.", secondary=("/radovi", "Pogledajte radove"))}"""
 
 RADOVI = f"""{page_hero("Radovi", "Radovi", "Moji <em>radovi</em>", "Obrve klijentica nakon microbladinga. Novi radovi dolaze na vrh.")}
+
+    <section class="sec">
+      <div class="wrap">
+        <span class="label">Prvi rad s edukacije</span>
+        <h2>Od crteža <em>do obrva</em></h2>
+        <p class="intro">Svaki tretman ide istim redom: prvo gledamo vaše obrve, onda mjerim i crtam oblik, a dlačice radim tek kad oblik odobrite.</p>
+        <div class="steps3">
+          <figure><a href="/assets/radovi/od_crteza_1_prije.jpg" target="_blank" rel="noopener"><img src="/assets/radovi/od_crteza_1_prije.jpg" alt="Obrve prije tretmana" width="1600" height="900" loading="lazy"></a><figcaption><b>1</b> Prije</figcaption></figure>
+          <figure><a href="/assets/radovi/od_crteza_2_crtanje.jpg" target="_blank" rel="noopener"><img src="/assets/radovi/od_crteza_2_crtanje.jpg" alt="Izmjeren i nacrtan oblik obrva prije iscrtavanja" width="1600" height="900" loading="lazy"></a><figcaption><b>2</b> Mjerenje i crtež</figcaption></figure>
+          <figure><a href="/assets/radovi/od_crteza_3_poslije.jpg" target="_blank" rel="noopener"><img src="/assets/radovi/od_crteza_3_poslije.jpg" alt="Obrve odmah nakon microbladinga" width="1600" height="900" loading="lazy"></a><figcaption><b>3</b> Odmah poslije</figcaption></figure>
+        </div>
+      </div>
+    </section>
 
     <section class="sec" id="obrve">
       <div class="wrap">

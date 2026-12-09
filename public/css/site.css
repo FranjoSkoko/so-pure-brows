@@ -242,3 +242,14 @@ main { counter-reset: sek; }
 @media (max-width: 600px) {
   .steps li { font-size: 10px; letter-spacing: .08em; padding-right: 8px; line-height: 1.35; overflow-wrap: anywhere; }
 }
+
+/* Od crteža do obrva: tri koraka s fotografijama */
+.steps3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+.steps3 figure { margin: 0; }
+.steps3 img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.steps3 figcaption { margin-top: 12px; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; }
+.steps3 figcaption b { font-family: var(--serif); font-weight: 400; margin-right: 8px; color: var(--powder-dark); }
+@media (max-width: 760px) { .steps3 { grid-template-columns: 1fr; gap: 22px; } }
+.video-fig { margin: 0; justify-self: center; width: 100%; max-width: 320px; }
+.video-fig video { display: block; width: 100%; height: auto; aspect-ratio: 320 / 568; background: var(--black); }
+#about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }

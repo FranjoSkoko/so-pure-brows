@@ -476,7 +476,7 @@ function setupMailPick() {
 }
 
 // Zadana fotografija za „O meni”; postavlja se tek kad se zna je li Iva dodala svoju (da se ne učitaju obje)
-const ABOUT_DEFAULT = '';
+const ABOUT_DEFAULT = '/assets/photos/iva.jpg';
 function showAboutPhoto(src) {
   storage('sp_about', src); // idući put se ista fotografija prikaže odmah (vidi index.html)
   if (!src) { $('#about-photo').innerHTML = '<div class="photo-ph"><img src="/assets/logo/sopure_znak_svijetli.svg" alt="" width="160" height="160"><span>Fotografija uskoro</span></div>'; return; }
@@ -504,9 +504,12 @@ function renderGallery() {
 
 // ---------- radovi: obrve prije i poslije, šminka i lookovi ----------
 const W = '/assets/radovi/';
-// Zadanih radova nema: Iva dodaje svoje u administraciji (Postavke → Radovi)
-const BROWS = [];
-const LOOKS = [];
+// Radovi s prve edukacije; nove Iva dodaje u administraciji (Postavke → Radovi) i oni idu ispred ovih
+const BROWS = [
+  { before: 'ba1_prije.jpg', after: 'ba1_poslije.jpg' },
+  { before: 'ba2_prije.jpg', after: 'ba2_poslije.jpg' },
+];
+const LOOKS = ['gotove_1.jpg'];
 // Svaka sekcija ima svoj niz fotografija i svoje brojanje (1 / 2, 1 / 4 …)
 let lbGroups = {};
 let lbGroup = '';
