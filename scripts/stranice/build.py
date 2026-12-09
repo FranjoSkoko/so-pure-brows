@@ -94,7 +94,7 @@ def header(active):
     )
     return f"""  <header class="sp-header">
     <div class="bar">
-      <a class="logo" href="/" aria-label="so pure brows, početna"><img src="/assets/logo/sopure_logo_svijetli_zaglavlje.svg" alt="so pure brows" width="86" height="42"></a>
+      <a class="logo" href="/" aria-label="so pure brows, početna"><img src="/assets/logo/sopure_logo_svijetli_zaglavlje.svg" alt="so pure brows" width="106" height="37"></a>
       <nav class="sp-nav" id="sp-nav" aria-label="Glavni izbornik">
 {links}
         <a class="btn btn-small" href="/rezerviraj"{" aria-current=\"page\"" if active == "/rezerviraj" else ""}>Rezerviraj</a>
@@ -107,7 +107,7 @@ def header(active):
 FOOTER = """  <footer class="sp-footer">
     <div class="cols">
       <div>
-        <a class="logo" href="/" aria-label="so pure brows, početna"><img src="/assets/logo/sopure_logo_svijetli_usko.svg" alt="so pure brows" width="190" height="110"></a>
+        <a class="logo" href="/" aria-label="so pure brows, početna"><img src="/assets/logo/sopure_logo_svijetli_usko.svg" alt="so pure brows" width="190" height="83"></a>
         <p>Microblading u Širokom Brijegu.<br>Iva Šaravanja, PhiBrows Artist.</p>
       </div>
       <div>
