@@ -252,7 +252,7 @@ main { counter-reset: sek; }
 @media (max-width: 760px) { .steps3 { grid-template-columns: 1fr; gap: 22px; } }
 .video-fig { margin: 0; justify-self: center; width: 100%; max-width: 320px; }
 .video-fig video { display: block; width: 100%; height: auto; aspect-ratio: 320 / 568; background: var(--black); }
-#about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+#about-photo img { display: block; width: 100%; height: auto; }
 
 /* Jedna slika u galeriji stoji u sredini */
 .looks:has(> .work:only-child) { display: flex; justify-content: center; }

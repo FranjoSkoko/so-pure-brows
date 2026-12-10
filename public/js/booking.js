@@ -476,12 +476,12 @@ function setupMailPick() {
 }
 
 // Zadana fotografija za „O meni”; postavlja se tek kad se zna je li Iva dodala svoju (da se ne učitaju obje)
-const ABOUT_DEFAULT = '/assets/photos/iva.jpg';
+const ABOUT_DEFAULT = '/assets/photos/iva_s_certifikatom.jpg';
 function showAboutPhoto(src) {
   storage('sp_about', src); // idući put se ista fotografija prikaže odmah (vidi index.html)
   if (!src) { $('#about-photo').innerHTML = '<div class="photo-ph"><img src="/assets/logo/sopure_znak_svijetli.svg" alt="" width="160" height="160"><span>Fotografija uskoro</span></div>'; return; }
   if ($('#about-photo img')?.getAttribute('src') === src) return; // već je tu – ne treperi
-  $('#about-photo').innerHTML = `<img src="${esc(src)}" alt="Iva Šaravanja" width="1080" height="1350">`;
+  $('#about-photo').innerHTML = `<img src="${esc(src)}" alt="Iva Šaravanja" width="1451" height="1276">`;
 }
 
 function renderGallery() {
