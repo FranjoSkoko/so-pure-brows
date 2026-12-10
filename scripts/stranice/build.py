@@ -328,6 +328,19 @@ HOME = f"""    <section class="sp-hero">
       <a class="scroll-hint" href="#sto-je">Saznajte više</a>
     </section>
 
+    <section class="sec white">
+      <div class="wrap split rev">
+        <div>
+          <span class="label">O meni</span>
+          <h2>Iva Šaravanja</h2>
+          <p class="note" style="letter-spacing:.2em;text-transform:uppercase;margin-top:-6px">PhiBrows Artist · Široki Brijeg</p>
+          <p class="intro">Certificirana sam PhiBrows Artist od prosinca 2026. i jedina u Širokom Brijegu s tim nazivom.</p>
+          <a class="more-link" href="/o-meni">Više o meni</a>
+        </div>
+        <figure class="figure"><img src="/assets/photos/iva_s_certifikatom.jpg" alt="Iva Šaravanja s certifikatom nakon edukacije" width="1451" height="1276" loading="lazy"></figure>
+      </div>
+    </section>
+
     <section class="sec" id="sto-je">
       <div class="wrap split">
         <div>
@@ -365,18 +378,6 @@ HOME = f"""    <section class="sp-hero">
       </div>
     </section>
 
-    <section class="sec">
-      <div class="wrap split rev">
-        <div>
-          <span class="label">O meni</span>
-          <h2>Iva Šaravanja</h2>
-          <p class="note" style="letter-spacing:.2em;text-transform:uppercase;margin-top:-6px">PhiBrows Artist · Široki Brijeg</p>
-          <p class="intro">Certificirana sam PhiBrows Artist od prosinca 2026. i jedina u Širokom Brijegu s tim nazivom.</p>
-          <a class="more-link" href="/o-meni">Više o meni</a>
-        </div>
-        <figure class="figure"><img src="/assets/photos/iva_s_certifikatom.jpg" alt="Iva Šaravanja s certifikatom nakon edukacije" width="1451" height="1276" loading="lazy"></figure>
-      </div>
-    </section>
 
     <section class="sec sand" id="radovi-najava">
       <div class="wrap">

@@ -60,7 +60,7 @@ h1 em, h2 em, h3 em { font-style: italic; color: inherit; }
 .sp-hero .badge::before { content: ''; width: 34px; height: 1px; background: var(--powder); }
 .sp-hero .scroll-hint { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 2; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--grey); text-decoration: none; }
 @media (max-width: 860px) {
-  .sp-hero { min-height: auto; }
+  .sp-hero { min-height: auto; padding: 0; }
   .sp-hero .inner { grid-template-columns: minmax(0, 1fr); padding-top: 40px; }
   .sp-hero .art { order: -1; max-width: 420px; width: 100%; margin: 0 auto; aspect-ratio: 16 / 10; }
   .sp-hero .art .ring, .sp-hero .art .phi { display: none; }
