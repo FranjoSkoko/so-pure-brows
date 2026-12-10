@@ -257,5 +257,6 @@ main { counter-reset: sek; }
 /* Jedna slika u galeriji stoji u sredini */
 .looks:has(> .work:only-child) { display: flex; justify-content: center; }
 .looks > .work:only-child { width: min(360px, 100%); }
-.video-fig.karta { max-width: 340px; }
-.video-fig.karta video { aspect-ratio: 384 / 604; border-radius: 18px; box-shadow: 0 18px 40px rgba(28, 26, 26, .18); }
+.karta-fig { display: block; justify-self: center; width: 100%; max-width: 300px; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 40px rgba(28, 26, 26, .18); transition: transform .25s; }
+.karta-fig:hover { transform: translateY(-4px); }
+.karta-fig img { display: block; width: 100%; height: auto; aspect-ratio: 780 / 1688; }

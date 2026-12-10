@@ -595,13 +595,13 @@ O_MENI = f"""{page_hero("O meni", "O meni", "Iva Šaravanja", "PhiBrows Artist i
 
     <section class="sec white">
       <div class="wrap split">
-        <figure class="video-fig karta"><video src="/assets/video/phi_karta.mp4" poster="/assets/video/phi_karta_poster.jpg" width="384" height="604" autoplay muted loop playsinline preload="metadata" aria-label="Snimka službene karte: Iva Šaravanja, Široki Brijeg, PhiBrows Artist"></video></figure>
+        <a class="karta-fig" href="https://cert.phi-academy.com/map?member=f774e997-33af-454e-ac00-ba7906e629e3" target="_blank" rel="noopener" aria-label="Otvori Ivin profil na službenoj karti"><img src="/assets/photos/phi_karta_profil.jpg" alt="Profil na službenoj karti: Iva Šaravanja, PhiBrows Artist, Široki Brijeg" width="780" height="1688" loading="lazy"></a>
         <div>
           <span class="label">Službena karta</span>
           <h2>Provjerite <em>sami</em></h2>
           <p class="intro">Svaki PhiBrows Artist upisan je na službenu kartu akademije. Tamo me možete pronaći pod Bosna i Hercegovina, Široki Brijeg.</p>
-          <p>Na karti potražite Bosna i Hercegovina, tretman PhiBrows i razinu Artist. U Širokom Brijegu je jedna oznaka, i to sam ja.</p>
-          <a class="more-link" href="https://phi-academy.com" target="_blank" rel="noopener">Otvorite kartu na phi-academy.com</a>
+          <p>Kliknite na sliku ili na poveznicu ispod i otvorit će se moj profil na službenoj karti. U Širokom Brijegu je jedna oznaka, i to sam ja.</p>
+          <a class="more-link" href="https://cert.phi-academy.com/map?member=f774e997-33af-454e-ac00-ba7906e629e3" target="_blank" rel="noopener">Otvorite moj profil na karti</a>
         </div>
       </div>
     </section>
