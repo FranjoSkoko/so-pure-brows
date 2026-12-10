@@ -303,7 +303,7 @@ export async function getSettings() {
   // Raniji zadani tekst za kartu zamijeni točnim koordinatama
   if (out.business.mapQuery === 'Elbas Apartman, Ivana Zajca, Široki Brijeg' || out.business.mapQuery === '43.3751761, 17.6075204') out.business.mapQuery = DEFAULT_SETTINGS.business.mapQuery;
   // Stara adresa (Barbarin salon) → Ivin salon
-  if (out.business.address === 'Ivana Zajca II-2') out.business.address = DEFAULT_SETTINGS.business.address;
+  if (['Ivana Zajca II-2', 'Pobijenih Franjevaca'].includes(out.business.address)) out.business.address = DEFAULT_SETTINGS.business.address;
   return out;
 }
 

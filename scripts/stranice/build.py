@@ -130,7 +130,7 @@ FOOTER = """  <footer class="sp-footer">
       <div>
         <h4>Adresa</h4>
         <ul>
-          <li>Pobijenih Franjevaca</li>
+          <li>Pobijenih franjevaca 8a</li>
           <li>88220 Široki Brijeg</li>
           <li><a href="/kontakt">Upute do salona</a></li>
         </ul>
@@ -357,7 +357,8 @@ HOME = f"""    <section class="sp-hero">
         <div>
           <span class="label">Kontakt</span>
           <h2>Gdje <em>me možete naći</em></h2>
-          <p class="intro">Pobijenih Franjevaca, Široki Brijeg.</p>
+          <p class="intro">Pobijenih franjevaca 8a, Široki Brijeg.</p>
+          <p>Zgrada Parts tehničkog pregleda, drugi kat.</p>
           <a class="more-link" href="/kontakt">Karta i upute</a>
         </div>
         <div>
@@ -577,7 +578,7 @@ O_MENI = f"""{page_hero("O meni", "O meni", "Iva Šaravanja", "PhiBrows Artist i
           <span class="label">Moja priča</span>
           <h2>Obrve koje <em>pristaju licu</em></h2>
           <p class="intro">Bavim se microbladingom. Naziv PhiBrows Artist nosim od 4. 12. 2026.</p>
-          <p>Jedina sam PhiBrows Artist u Širokom Brijegu. Salon je u Ulici pobijenih franjevaca, a termine je najlakše rezervirati online.</p>
+          <p>Jedina sam PhiBrows Artist u Širokom Brijegu. Salon je u Ulici pobijenih franjevaca 8a, na drugom katu zgrade Parts tehničkog pregleda, a termine je najlakše rezervirati online.</p>
         </div>
       </div>
     </section>
@@ -682,15 +683,15 @@ RADOVI = f"""{page_hero("Radovi", "Radovi", "Moji <em>radovi</em>", "Obrve klije
 
 {cta("Želite <em>ovakve obrve?</em>", "Rezervirajte konzultacije ili odmah prvi tretman.")}"""
 
-KONTAKT = f"""{page_hero("Kontakt", "Kontakt", "Kontakt <em>i lokacija</em>", "Salon je u Širokom Brijegu, u Ulici pobijenih franjevaca. Ovdje su karta, radno vrijeme i kontakt.")}
+KONTAKT = f"""{page_hero("Kontakt", "Kontakt", "Kontakt <em>i lokacija</em>", "Salon je u Širokom Brijegu, u Ulici pobijenih franjevaca 8a. Ovdje su karta, radno vrijeme i kontakt.")}
 
     <section class="sec">
       <div class="wrap split">
         <div>
           <span class="label">Adresa</span>
           <h2>Kako <em>do salona</em></h2>
-          <p class="intro">Pobijenih Franjevaca, 88220 Široki Brijeg.</p>
-          <p>Gumb Upute do salona otvara navigaciju u Google ili Apple kartama.</p>
+          <p class="intro">Pobijenih franjevaca 8a, 88220 Široki Brijeg.</p>
+          <p>Salon je na drugom katu zgrade u kojoj je Parts tehnički pregled. Gumb Upute do salona otvara navigaciju u Google ili Apple kartama.</p>
         </div>
         <div>
           <span class="label">Prije dolaska</span>
