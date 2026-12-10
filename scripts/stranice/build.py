@@ -593,6 +593,19 @@ O_MENI = f"""{page_hero("O meni", "O meni", "Iva Šaravanja", "PhiBrows Artist i
       </div>
     </section>
 
+    <section class="sec white">
+      <div class="wrap split">
+        <figure class="video-fig karta"><video src="/assets/video/phi_karta.mp4" poster="/assets/video/phi_karta_poster.jpg" width="384" height="604" autoplay muted loop playsinline preload="metadata" aria-label="Snimka službene karte: Iva Šaravanja, Široki Brijeg, PhiBrows Artist"></video></figure>
+        <div>
+          <span class="label">Službena karta</span>
+          <h2>Provjerite <em>sami</em></h2>
+          <p class="intro">Svaki PhiBrows Artist upisan je na službenu kartu akademije. Tamo me možete pronaći pod Bosna i Hercegovina, Široki Brijeg.</p>
+          <p>Na karti potražite Bosna i Hercegovina, tretman PhiBrows i razinu Artist. U Širokom Brijegu je jedna oznaka, i to sam ja.</p>
+          <a class="more-link" href="https://phi-academy.com" target="_blank" rel="noopener">Otvorite kartu na phi-academy.com</a>
+        </div>
+      </div>
+    </section>
+
     <section class="sec">
       <div class="wrap split">
         <div>

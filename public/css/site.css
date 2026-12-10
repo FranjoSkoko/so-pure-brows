@@ -257,3 +257,5 @@ main { counter-reset: sek; }
 /* Jedna slika u galeriji stoji u sredini */
 .looks:has(> .work:only-child) { display: flex; justify-content: center; }
 .looks > .work:only-child { width: min(360px, 100%); }
+.video-fig.karta { max-width: 340px; }
+.video-fig.karta video { aspect-ratio: 384 / 604; border-radius: 18px; box-shadow: 0 18px 40px rgba(28, 26, 26, .18); }
