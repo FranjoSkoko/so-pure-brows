@@ -277,3 +277,12 @@ main { counter-reset: sek; }
 .photo-split img { display: block; width: 100%; height: auto; border-radius: 4px; }
 .photo-split.portrait { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); }
 @media (max-width: 760px) { .photo-split, .photo-split.portrait { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+
+/* Završni poziv: siva traka da se odvoji od tamnih sekcija */
+.cta-band { background: #E4E2E0; color: var(--black); border-top: 1px solid #D6D3D0; }
+.cta-band p { color: #4A4646; }
+.cta-band .label { color: var(--powder-dark, #C98B7F); }
+.cta-band .btn { background: var(--black); color: var(--cream); border-color: var(--black); }
+.cta-band .btn:hover { background: transparent; color: var(--black); border-color: var(--black); }
+.cta-band .btn-outline { background: transparent; color: var(--black); border-color: rgba(28, 26, 26, .45); }
+.cta-band .btn-outline:hover { border-color: var(--black); color: var(--black); }
