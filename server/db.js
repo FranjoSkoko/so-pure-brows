@@ -265,6 +265,8 @@ export async function initDb() {
   // Kontakt email je opet Gmail (info@ na domeni ostaje samo rezerva); ručno upisana druga adresa se ne dira
   await q(`UPDATE settings SET value = json_set(value, '$.email', $1) WHERE key = 'business' AND lower(json_extract(value, '$.email')) = $2`,
     [DEFAULT_SETTINGS.business.email, 'info@sopurebrows.com']);
+  // Naziv tretmana (PhiBrows) se po pravilima akademije ne smije koristiti kao naziv usluge; ručno promijenjen naziv se ne dira
+  await q(`UPDATE services SET name = 'Microblading' WHERE id = 'microblading' AND name = 'PhiBrows microblading'`);
   await fixAdminClients();
 }
 
@@ -299,7 +301,9 @@ export async function getSettings() {
   // Prazna adresa ili lokacija za kartu → zadana vrijednost salona
   for (const k of ['address', 'mapQuery']) if (!out.business[k]) out.business[k] = DEFAULT_SETTINGS.business[k];
   // Raniji zadani tekst za kartu zamijeni točnim koordinatama
-  if (out.business.mapQuery === 'Elbas Apartman, Ivana Zajca, Široki Brijeg') out.business.mapQuery = DEFAULT_SETTINGS.business.mapQuery;
+  if (out.business.mapQuery === 'Elbas Apartman, Ivana Zajca, Široki Brijeg' || out.business.mapQuery === '43.3751761, 17.6075204') out.business.mapQuery = DEFAULT_SETTINGS.business.mapQuery;
+  // Stara adresa (Barbarin salon) → Ivin salon
+  if (['Ivana Zajca II-2', 'Pobijenih Franjevaca'].includes(out.business.address)) out.business.address = DEFAULT_SETTINGS.business.address;
   return out;
 }
 

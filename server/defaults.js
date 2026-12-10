@@ -2,7 +2,7 @@
 
 // Početne usluge za so pure brows. Cijene i trajanja su okvirni dok ih Iva ne potvrdi u administraciji.
 export const DEFAULT_SERVICES = [
-  { id: 'microblading', category: 'BROWS', name: 'PhiBrows microblading', description: 'Ručno crtanje obrva dlaka po dlaka, prema obliku lica (zlatni rez). Uključuje konzultacije i dizajn obrva.', price: 400, duration: 150, slot_step: 30 },
+  { id: 'microblading', category: 'BROWS', name: 'Microblading', description: 'Ručno crtanje obrva dlaka po dlaka, prema obliku lica (zlatni rez). Uključuje konzultacije i dizajn obrva.', price: 400, duration: 150, slot_step: 30 },
   { id: 'korekcija', category: 'BROWS', name: 'Korekcija', description: 'Dorada dlačica i boje kad koža zacijeli, obično mjesec do mjesec i pol nakon prvog tretmana.', price: 100, duration: 90, slot_step: 30 },
   { id: 'osvjezenje', category: 'BROWS', name: 'Osvježenje obrva', description: 'Kad boja izblijedi, osvježe se dlačice i boja.', price: 250, duration: 120, slot_step: 30 },
   { id: 'konzultacije', category: 'FACE', name: 'Konzultacije', description: 'Razgovor i dizajn oblika obrva prije odluke o tretmanu.', price: 0, duration: 30, slot_step: 30 },
@@ -15,9 +15,9 @@ export const DEFAULT_SETTINGS = {
   business: {
     name: 'so pure brows',
     owner: 'Iva Šaravanja',
-    address: 'Ivana Zajca II-2',
+    address: 'Pobijenih franjevaca 8a',
     // Što se traži na Google karti (naziv mjesta ili koordinate "43.38, 17.59")
-    mapQuery: '43.3751761, 17.6075204', // isti salon kao Barbara Skoko Beauty
+    mapQuery: '43.372547, 17.604634', // Ivin salon (pin od Franje, 10. 12. 2026.)
     city: 'Široki Brijeg',
     phone: '',
     whatsapp: '',

@@ -5,7 +5,6 @@ Pokreni iz korijena projekta:  python3 scripts/stranice/build.py
 Mijenjaj tekst ovdje, ne u public/*.html, jer se te datoteke prepišu.
 """
 import math
-import random
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -15,7 +14,7 @@ WIDGET = (HERE / "rezervacija-widget.html").read_text(encoding="utf-8").strip()
 DIALOGS = (HERE / "dijalozi.html").read_text(encoding="utf-8").strip()
 
 NAV = [
-    ("/phibrows", "PhiBrows"),
+    ("/microblading", "Microblading"),
     ("/usluge", "Usluge"),
     ("/njega", "Njega"),
     ("/radovi", "Radovi"),
@@ -24,78 +23,89 @@ NAV = [
 ]
 
 
-def hair_brow(width=520, height=260, seed=7, color="#E6B1A5", n=170):
-    """Obrva od pojedinačnih dlačica (crtež kao microblading)."""
-    rnd = random.Random(seed)
-    x0, x1 = 40, width - 30
-    base = height * 0.72
+PEAK = 0.618  # najviša točka obrve dijeli dužinu u omjeru zlatnog reza
 
-    def centre(t):
-        # glava dolje lijevo, luk na oko 2/3, rep se spušta
-        peak = 0.64
-        lift = height * 0.36
-        if t <= peak:
-            y = base - lift * math.sin(t / peak * math.pi / 2) ** 1.1
-        else:
-            u = (t - peak) / (1 - peak)
-            y = base - lift * (1 - 0.62 * u ** 1.4)
-        return x0 + (x1 - x0) * t, y
 
-    def thick(t):
-        return 62 * (1 - t) ** 0.75 + 5
+BROW_D = (  # obrva u okviru 440 × 106: zaobljena glava, luk na 0,618 širine, šiljasti rep
+    "M2 92C0 72 22 58 62 51C140 37 226 9 272 6C324 3 398 38 440 80"
+    "C396 54 334 31 284 30C228 31 142 62 74 88C42 99 4 108 2 92Z"
+)
 
-    paths = []
-    for i in range(n):
-        t = (i + rnd.random()) / n
-        cx, cy = centre(t)
-        th = thick(t)
-        off = (rnd.random() - 0.35) * th
-        sx, sy = cx + rnd.uniform(-3, 3), cy + off * 0.6 + th * 0.35
-        # smjer dlačice: na glavi gotovo okomito, na luku dijagonalno, na repu prema dolje desno
-        if t < 0.12:
-            ang = math.radians(rnd.uniform(62, 82))
-        elif t < 0.64:
-            ang = math.radians(rnd.uniform(26, 44) - (t - 0.12) * 20)
-        else:
-            ang = math.radians(rnd.uniform(-14, 4) - (t - 0.64) * 40)
-        length = max(16, th * rnd.uniform(1.1, 1.6))
-        ex, ey = sx + math.cos(ang) * length, sy - math.sin(ang) * length
-        mx, my = (sx + ex) / 2 + rnd.uniform(-4, 4), (sy + ey) / 2 - rnd.uniform(1, 6)
-        w = rnd.uniform(1.1, 2.1)
-        op = rnd.uniform(0.55, 1)
-        paths.append(
-            f'<path d="M{sx:.1f} {sy:.1f}Q{mx:.1f} {my:.1f} {ex:.1f} {ey:.1f}" stroke-width="{w:.2f}" opacity="{op:.2f}"/>'
+
+def brow_path(x0, x1, base, lift, thick):
+    """Obrva skalirana na širinu x0–x1; base je donji rub glave, lift visina luka."""
+    sx = (x1 - x0) / 440
+    sy = (lift + thick) / 100
+    return f'{BROW_D}" transform="translate({x0} {base - 104 * sy:.1f}) scale({sx:.4f} {sy:.4f})'
+
+
+# Obrva dlaka po dlaka, bez podloge (ista kao u prijedlogu loga od 9. 12. 2026.).
+# Koordinate oko 0..480 x 0..115; dlačice idu od glave prema repu.
+_DATA = Path(__file__).parent / "data"
+HAIR_CLIP = (_DATA / "obrva_oblik.txt").read_text().strip()
+HAIRS = [h for h in (_DATA / "obrva_dlacice.txt").read_text().split("\n") if h.strip()]
+
+
+def hair_brow(cid, x, y, scale, sw=2.3, animate=False, total_ms=2200, start_ms=600, color="#E6B1A5"):
+    n = len(HAIRS)
+    if animate:
+        paths = "".join(
+            f'<path pathLength="1" style="--d:{start_ms + int(i * total_ms / n)}ms" d="{h}"/>'
+            for i, h in enumerate(HAIRS)
         )
+    else:
+        paths = f'<path d="{" ".join(HAIRS)}"/>'
     return (
-        f'<svg viewBox="0 0 {width} {height}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'
-        f'<g fill="none" stroke="{color}" stroke-linecap="round">{"".join(paths)}</g></svg>'
+        f'<g transform="translate({x},{y}) scale({scale})">'
+        f'<defs><clipPath id="{cid}"><path d="{HAIR_CLIP}"/></clipPath></defs>'
+        f'<g class="hairs" clip-path="url(#{cid})" fill="none" stroke="{color}" '
+        f'stroke-width="{sw}" stroke-linecap="round">{paths}</g></g>'
     )
 
 
-HERO_BROW = hair_brow()
-SMALL_BROW = hair_brow(width=420, height=200, seed=3, n=110)
+def hero_art():
+    x0, x1 = 40, 480
+    xp = x0 + (x1 - x0) * PEAK
+    guides = "".join(
+        f'<line class="g" x1="{x:.0f}" y1="70" x2="{x:.0f}" y2="290" stroke="#9C9A99" stroke-dasharray="2 6"/>'
+        for x in (x0, xp, x1)
+    )
+    sc = (x1 - x0) / 474
+    return (
+        '<svg class="brow-art crta" viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'
+        f'{guides}<line class="g" x1="{x0}" y1="290" x2="{x1}" y2="290" stroke="#9C9A99" stroke-width=".8"/>'
+        f'{hair_brow("hb-hero", x0 - 6 * sc, 120, round(sc, 4), sw=2.5, animate=True)}</svg>'
+    )
+
+
+HERO_BROW = hero_art()
+SMALL_BROW = (
+    '<svg viewBox="0 0 490 125" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'
+    f'{hair_brow("hb-orn", 4, 4, 1, sw=2.6)}</svg>'
+)
 
 
 def ratio_svg():
     """Obrva s oznakama početka, luka i kraja (mjerenje prema zlatnom rezu)."""
-    inner = hair_brow(width=420, height=200, seed=3, n=110)
-    inner = inner[inner.index("<g "):inner.rindex("</svg>")]
-    x0, x1 = 40, 390
-    xp = x0 + (x1 - x0) * 0.64
+    x0, x1 = 30, 410
+    xp = x0 + (x1 - x0) * PEAK
+    sc = round((x1 - x0) / 468, 4)
+    brow = hair_brow("hb-ratio", round(x0 - 6 * sc, 1), round(95 - 3 * sc, 1), sc, sw=2.6, color="#C98B7F")
     lines = "".join(
-        f'<line x1="{x:.0f}" y1="20" x2="{x:.0f}" y2="214" stroke="#9C9A99" stroke-dasharray="3 5"/>'
+        f'<line x1="{x:.0f}" y1="40" x2="{x:.0f}" y2="214" stroke="#9C9A99" stroke-dasharray="3 5"/>'
         f'<text x="{x:.0f}" y="238" text-anchor="middle">{t}</text>'
         for x, t in ((x0, "početak"), (xp, "luk"), (x1, "kraj"))
     )
     arrows = (
-        f'<line x1="{x0}" y1="262" x2="{xp:.0f}" y2="262" stroke="#C98B7F"/>'
-        f'<line x1="{xp:.0f}" y1="262" x2="{x1}" y2="262" stroke="#C98B7F"/>'
-        f'<text x="{(x0 + xp) / 2:.0f}" y="284" text-anchor="middle" font-style="italic">1,618</text>'
-        f'<text x="{(xp + x1) / 2:.0f}" y="284" text-anchor="middle" font-style="italic">1</text>'
+        f'<line x1="{x0}" y1="262" x2="{x1}" y2="262" stroke="#C98B7F"/>'
+        f'<line x1="{xp:.0f}" y1="256" x2="{xp:.0f}" y2="268" stroke="#C98B7F"/>'
+        f'<text x="{(x0 + xp) / 2:.0f}" y="286" text-anchor="middle">1,618</text>'
+        f'<text x="{(xp + x1) / 2:.0f}" y="286" text-anchor="middle">1</text>'
     )
     return (
-        '<svg viewBox="0 0 430 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Obrva s oznakama početka, luka i kraja u omjeru zlatnog reza">'
-        f'<g font-family="Cormorant Garamond, Georgia, serif" font-size="17" fill="#6E6763">{lines}{arrows}</g>{inner}</svg>'
+        '<svg viewBox="0 0 440 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Obrva s oznakama početka, luka i kraja u omjeru zlatnog reza">'
+        f'<g font-family="Hanken Grotesk, sans-serif" font-size="17" fill="#6E6763">{lines}{arrows}</g>'
+        f'{brow}</svg>'
     )
 
 
@@ -109,7 +119,7 @@ def header(active):
     )
     return f"""  <header class="sp-header">
     <div class="bar">
-      <a class="logo" href="/" aria-label="so pure brows, početna"><img src="/assets/logo/sopure_logo_svijetli_zaglavlje.svg" alt="so pure brows" width="86" height="42"></a>
+      <a class="logo" href="/" aria-label="so pure brows, početna"><img src="/assets/logo/sopure_logo_svijetli_usko.svg" alt="so pure brows, Iva Šaravanja" width="138" height="60"></a>
       <nav class="sp-nav" id="sp-nav" aria-label="Glavni izbornik">
 {links}
         <a class="btn btn-small" href="/rezerviraj"{" aria-current=\"page\"" if active == "/rezerviraj" else ""}>Rezerviraj</a>
@@ -122,13 +132,13 @@ def header(active):
 FOOTER = """  <footer class="sp-footer">
     <div class="cols">
       <div>
-        <a class="logo" href="/" aria-label="so pure brows, početna"><img src="/assets/logo/sopure_logo_svijetli_usko.svg" alt="so pure brows" width="190" height="110"></a>
-        <p>PhiBrows microblading u Širokom Brijegu.<br>Iva Šaravanja, PhiBrows Artist.</p>
+        <a class="logo" href="/" aria-label="so pure brows, početna"><img src="/assets/logo/sopure_logo_svijetli_usko.svg" alt="so pure brows" width="190" height="83"></a>
+        <p>Microblading u Širokom Brijegu.<br>Iva Šaravanja, PhiBrows Artist.</p>
       </div>
       <div>
         <h4>Stranice</h4>
         <ul>
-          <li><a href="/phibrows">PhiBrows microblading</a></li>
+          <li><a href="/microblading">Microblading</a></li>
           <li><a href="/usluge">Usluge i cijene</a></li>
           <li><a href="/njega">Njega nakon tretmana</a></li>
           <li><a href="/radovi">Radovi</a></li>
@@ -145,7 +155,7 @@ FOOTER = """  <footer class="sp-footer">
       <div>
         <h4>Adresa</h4>
         <ul>
-          <li>Ivana Zajca II-2</li>
+          <li>Pobijenih franjevaca 8a</li>
           <li>88220 Široki Brijeg</li>
           <li><a href="/kontakt">Upute do salona</a></li>
         </ul>
@@ -166,8 +176,43 @@ MENU_JS = """  <script>
       nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
       document.getElementById('year').textContent = new Date().getFullYear();
+      // Sekcije se lagano pojave kad dođu na ekran
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var io = new IntersectionObserver(function (list) {
+          list.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        document.querySelectorAll('main > .sec > .wrap, main > .cta-band').forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+      }
     })();
   </script>"""
+
+
+
+def photo_band(src, alt, cap, w=1600, h=900, pos="50% 40%"):
+    return f"""    <section class="sec photo-band-sec">
+      <div class="wrap">
+        <figure class="photo-band"><img src="{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy" style="object-position:{pos}"><figcaption>{cap}</figcaption></figure>
+      </div>
+    </section>
+
+"""
+
+
+def photo_split(src, alt, label, h2, text, link=None, w=1600, h=900, cls="sec white", portrait=False):
+    more = f'\n          <a class="more-link" href="{link[0]}">{link[1]}</a>' if link else ""
+    pc = " portrait" if portrait else ""
+    return f"""    <section class="{cls}">
+      <div class="wrap photo-split{pc}">
+        <figure><img src="{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy"></figure>
+        <div>
+          <span class="label">{label}</span>
+          <h2>{h2}</h2>
+          <p class="intro">{text}</p>{more}
+        </div>
+      </div>
+    </section>
+
+"""
 
 
 def page_hero(crumb, label, title, lead):
@@ -220,12 +265,12 @@ def page(slug, title, desc, active, body):
   <meta property="og:image" content="/assets/logo/og-share-logo.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="so pure brows, PhiBrows microblading u Širokom Brijegu">
+  <meta property="og:image:alt" content="so pure brows, microblading u Širokom Brijegu">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/logo/favicon_32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/logo/apple_touch_icon_180.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/site.css">
 </head>
@@ -266,12 +311,12 @@ def steps_cards(dark=False):
 HOME = f"""    <section class="sp-hero">
       <div class="inner">
         <div>
-          <span class="badge">PhiBrows microblading · Široki Brijeg</span>
+          <span class="badge">Microblading · Široki Brijeg</span>
           <h1>Prirodne obrve, <em>dlaka po dlaka.</em></h1>
           <p class="lead">Ja sam Iva Šaravanja, PhiBrows Artist. Fine dlačice crtam ručno, u obliku izmjerenom prema vašem licu, da obrve izgledaju kao vaše, samo urednije.</p>
           <div class="actions">
             <a class="btn" href="/rezerviraj">Rezervirajte termin</a>
-            <a class="btn btn-outline" href="/phibrows">Kako izgleda tretman</a>
+            <a class="btn btn-outline" href="/microblading">Kako izgleda tretman</a>
           </div>
         </div>
         <div class="art">
@@ -283,14 +328,27 @@ HOME = f"""    <section class="sp-hero">
       <a class="scroll-hint" href="#sto-je">Saznajte više</a>
     </section>
 
+    <section class="sec white">
+      <div class="wrap split rev">
+        <div>
+          <span class="label">O meni</span>
+          <h2>Iva Šaravanja</h2>
+          <p class="note" style="letter-spacing:.2em;text-transform:uppercase;margin-top:-6px">PhiBrows Artist · Široki Brijeg</p>
+          <p class="intro">Certificirana sam PhiBrows Artist od prosinca 2026. i jedina u Širokom Brijegu s tim nazivom.</p>
+          <a class="more-link" href="/o-meni">Više o meni</a>
+        </div>
+        <figure class="figure"><img src="/assets/photos/iva_s_certifikatom.jpg" alt="Iva Šaravanja s certifikatom nakon edukacije" width="1451" height="1276" loading="lazy"></figure>
+      </div>
+    </section>
+
     <section class="sec" id="sto-je">
       <div class="wrap split">
         <div>
-          <span class="label">PhiBrows</span>
-          <h2>Što je <em>PhiBrows microblading?</em></h2>
-          <p class="intro">Microblading je tehnika kojom se ručnim alatom crtaju tanke linije nalik pravim dlačicama. PhiBrows je metoda svjetski poznate akademije koja oblik obrva mjeri prema zlatnom rezu, pa obrve prate proporcije baš vašeg lica.</p>
+          <span class="label">Microblading</span>
+          <h2>Što je <em>microblading?</em></h2>
+          <p class="intro">Microblading je tehnika kojom se ručnim alatom crtaju tanke linije nalik pravim dlačicama. Oblik obrva mjeri se prema zlatnom rezu, pa obrve prate proporcije baš vašeg lica.</p>
           <p>Rezultat je polutrajan: pigment s vremenom blijedi, a obrve se po potrebi osvježavaju.</p>
-          <a class="more-link" href="/phibrows">Sve o tretmanu</a>
+          <a class="more-link" href="/microblading">Sve o tretmanu</a>
         </div>
         <div class="ratio">{RATIO}</div>
       </div>
@@ -316,29 +374,20 @@ HOME = f"""    <section class="sp-hero">
         <div class="cards c4">
 {steps_cards()}
         </div>
-        <p style="margin-top:26px"><a class="more-link" href="/phibrows">Detaljno o tretmanu</a></p>
+        <p style="margin-top:26px"><a class="more-link" href="/microblading">Detaljno o tretmanu</a></p>
       </div>
     </section>
 
-    <section class="sec">
-      <div class="wrap split rev">
-        <div>
-          <span class="label">O meni</span>
-          <h2>Bok, ja sam <em>Iva.</em></h2>
-          <p class="intro">Edukaciju za PhiBrows microblading završila sam u PhiAcademy i od prosinca 2026. nosim naziv PhiBrows Artist. Jedina sam PhiBrows artistica u Širokom Brijegu.</p>
-          <a class="more-link" href="/o-meni">Više o meni</a>
-        </div>
-        <figure class="figure"><img src="/assets/photos/certifikat-phibrows.jpg" alt="Certifikat PhiBrows Artist na ime Iva Šaravanja" width="1200" height="855" loading="lazy"></figure>
-      </div>
-    </section>
 
-    <section class="sec sand" id="lookovi">
+    <section class="sec sand" id="radovi-najava">
       <div class="wrap">
         <span class="label">Radovi</span>
         <h2>Obrve <em>mojih klijentica</em></h2>
-        <div class="looks" id="looks"></div>
-        <div class="more"><button type="button" class="btn btn-outline" data-more="lookovi" hidden>Više radova</button></div>
-        <p><a class="more-link" href="/radovi">Svi radovi</a></p>
+        <div class="fresh2">
+          <figure><a href="/radovi"><img src="/assets/radovi/svjeze_obrve_1.jpg" alt="Obrve odmah nakon microbladinga" width="1600" height="900" loading="lazy"></a></figure>
+          <figure><a href="/radovi"><img src="/assets/radovi/k2_3_poslije.jpg" alt="Obrve odmah nakon microbladinga, druga klijentica" width="1600" height="900" loading="lazy"></a></figure>
+        </div>
+        <p><a class="more-link" href="/radovi">Svi radovi, prije i poslije</a></p>
       </div>
     </section>
 
@@ -364,7 +413,8 @@ HOME = f"""    <section class="sp-hero">
         <div>
           <span class="label">Kontakt</span>
           <h2>Gdje <em>me možete naći</em></h2>
-          <p class="intro">Ivana Zajca II-2, Široki Brijeg.</p>
+          <p class="intro">Pobijenih franjevaca 8a, Široki Brijeg.</p>
+          <p>Zgrada Parts tehničkog pregleda, drugi kat.</p>
           <a class="more-link" href="/kontakt">Karta i upute</a>
         </div>
         <div>
@@ -376,7 +426,7 @@ HOME = f"""    <section class="sp-hero">
 
 {cta("Spremni za <em>nove obrve?</em>", "Odaberite termin online. Ako niste sigurni, rezervirajte konzultacije i porazgovarat ćemo.")}"""
 
-PHIBROWS = f"""{page_hero("PhiBrows", "Metoda", "PhiBrows <em>microblading</em>", "Tehnika ručnog iscrtavanja dlačica i mjerenje oblika prema zlatnom rezu. Ovdje je sve što trebate znati prije prvog termina.")}
+PHIBROWS = f"""{page_hero("Microblading", "Tretman", "Microblading <em>dlaka po dlaka</em>", "Tehnika ručnog iscrtavanja dlačica i mjerenje oblika prema zlatnom rezu. Ovdje je sve što trebate znati prije prvog termina.")}
 
     <section class="sec">
       <div class="wrap split">
@@ -384,7 +434,7 @@ PHIBROWS = f"""{page_hero("PhiBrows", "Metoda", "PhiBrows <em>microblading</em>"
           <span class="label">Što je</span>
           <h2>Dlačice koje <em>izgledaju kao prave</em></h2>
           <p class="intro">Kod microbladinga se ručnim alatom s finim iglicama crtaju tanke linije u smjeru rasta dlačica, a pigment se unosi u površinski sloj kože. Nije klasična tetovaža: ide pliće i s vremenom blijedi.</p>
-          <p>PhiBrows je metoda akademije PhiAcademy. Artisti prolaze edukaciju i nadzor rada, a koriste samo odobrene alate i pigmente.</p>
+          <p>Iva je certificirana PhiBrows Artist i radi samo s alatima i pigmentima koji su za to odobreni.</p>
         </div>
         <div>
           <span class="label">Zlatni rez</span>
@@ -395,7 +445,7 @@ PHIBROWS = f"""{page_hero("PhiBrows", "Metoda", "PhiBrows <em>microblading</em>"
       </div>
     </section>
 
-    <section class="sec on-black">
+{photo_split("/assets/radovi/k2_2_crtez.jpg", "Nacrtan oblik obrva prije iscrtavanja dlačica", "Prvo crtež", "Oblik vidite <em>prije prve dlačice</em>", "Obrve prvo izmjerim i nacrtam olovkom. Dlačice počinjem raditi tek kad ste zadovoljni oblikom i kad ga vidite u ogledalu.", ("/radovi", "Pogledajte radove"))}    <section class="sec on-black">
       <div class="wrap">
         <span class="label">Tijek tretmana</span>
         <h2>Četiri <em>koraka</em></h2>
@@ -405,7 +455,7 @@ PHIBROWS = f"""{page_hero("PhiBrows", "Metoda", "PhiBrows <em>microblading</em>"
       </div>
     </section>
 
-    <section class="sec white">
+{photo_band("/assets/radovi/svjeze_obrve_2.jpg", "Obrve izbliza odmah nakon microbladinga", "Dlačice izbliza, odmah nakon tretmana")}    <section class="sec white">
       <div class="wrap split">
         <div>
           <span class="label">Kome odgovara</span>
@@ -450,13 +500,13 @@ USLUGE = f"""{page_hero("Usluge", "Usluge i cijene", "Usluge <em>i cijene</em>",
     <section class="sec white" id="usluge">
       <div class="wrap">
         <span class="label">Cjenik</span>
-        <h2>Cjenik <em>usluga</em></h2>
+        <h2>Cijene</h2>
         <div class="price-list" id="price-list"><p class="empty">Učitavanje…</p></div>
         <p class="note" style="margin-top:18px">Cijene su u konvertibilnim markama (KM).</p>
       </div>
     </section>
 
-    <section class="sec">
+{photo_band("/assets/radovi/k2_3_poslije.jpg", "Obrve odmah nakon prvog tretmana", "Prvi tretman, odmah poslije", pos="50% 45%")}    <section class="sec">
       <div class="wrap">
         <span class="label">Što dobivate</span>
         <h2>Što je <em>uključeno</em></h2>
@@ -499,7 +549,7 @@ USLUGE = f"""{page_hero("Usluge", "Usluge i cijene", "Usluge <em>i cijene</em>",
       </div>
     </section>
 
-{cta("Odaberite <em>svoj termin</em>", "Slobodni termini vide se odmah, bez poziva i poruka.", secondary=("/phibrows", "O tretmanu"))}"""
+{cta("Odaberite <em>svoj termin</em>", "Slobodni termini vide se odmah, bez poziva i poruka.", secondary=("/microblading", "O tretmanu"))}"""
 
 NJEGA = f"""{page_hero("Njega", "Njega", "Njega <em>nakon tretmana</em>", "Kako se pripremiti i kako paziti na obrve dok koža zacjeljuje. Iva vam upute daje i na terminu, ovdje ih imate uvijek pri ruci.")}
 
@@ -538,7 +588,7 @@ NJEGA = f"""{page_hero("Njega", "Njega", "Njega <em>nakon tretmana</em>", "Kako 
       </div>
     </section>
 
-    <section class="sec on-black">
+{photo_split("/assets/radovi/svjeze_obrve_1.jpg", "Svježe obrve nekoliko minuta nakon tretmana", "Prvi dani", "Odmah nakon tretmana <em>obrve su tamnije</em>", "Ovako obrve izgledaju odmah nakon tretmana. Kroz desetak dana boja se smiri i dlačice postanu mekše, a pravi rezultat vidi se na korekciji.", cls="sec")}    <section class="sec on-black">
       <div class="wrap split">
         <div>
           <span class="label">Prvih 10 dana</span>
@@ -575,7 +625,7 @@ NJEGA = f"""{page_hero("Njega", "Njega", "Njega <em>nakon tretmana</em>", "Kako 
 
 {cta("Vrijeme je <em>za korekciju?</em>", "Korekciju rezervirate online, kad obrve zacijele.", secondary=("/usluge", "Usluge i cijene"))}"""
 
-O_MENI = f"""{page_hero("O meni", "O meni", "Bok, ja sam <em>Iva.</em>", "Iva Šaravanja, PhiBrows Artist iz Širokog Brijega.")}
+O_MENI = f"""{page_hero("O meni", "O meni", "Iva Šaravanja", "PhiBrows Artist iz Širokog Brijega.")}
 
     <section class="sec">
       <div class="wrap split">
@@ -583,8 +633,8 @@ O_MENI = f"""{page_hero("O meni", "O meni", "Bok, ja sam <em>Iva.</em>", "Iva Š
         <div>
           <span class="label">Moja priča</span>
           <h2>Obrve koje <em>pristaju licu</em></h2>
-          <p class="intro">Bavim se PhiBrows microbladingom. Edukaciju sam završila u PhiAcademy, a naziv PhiBrows Artist nosim od 4. 12. 2026.</p>
-          <p>Jedina sam PhiBrows artistica u Širokom Brijegu. Radim u salonu u Ulici Ivana Zajca, a termine je najlakše rezervirati online.</p>
+          <p class="intro">Bavim se microbladingom. Naziv PhiBrows Artist nosim od 4. 12. 2026.</p>
+          <p>Jedina sam PhiBrows Artist u Širokom Brijegu. Salon je u Ulici pobijenih franjevaca 8a, na drugom katu zgrade Parts tehničkog pregleda, a termine je najlakše rezervirati online.</p>
         </div>
       </div>
     </section>
@@ -594,9 +644,34 @@ O_MENI = f"""{page_hero("O meni", "O meni", "Bok, ja sam <em>Iva.</em>", "Iva Š
         <div>
           <span class="label">Certifikat</span>
           <h2>PhiBrows <em>Artist</em></h2>
-          <p class="intro">PhiBrows artisti prolaze edukaciju i praćenje rada te koriste samo alate i pigmente koje je odobrila akademija.</p>
+          <p class="intro">Naziv se dobiva nakon završene edukacije. Radim samo s odobrenim alatima i pigmentima.</p>
         </div>
-        <figure class="figure"><img src="/assets/photos/certifikat-phibrows.jpg" alt="Certifikat PhiBrows Artist na ime Iva Šaravanja" width="1200" height="855" loading="lazy"></figure>
+        <figure class="figure"><img src="/assets/photos/certifikat.jpg" alt="Certifikat PhiBrows Artist, Iva Šaravanja, 4. 12. 2026." width="1200" height="855" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section class="sec white">
+      <div class="wrap split">
+        <a class="karta-fig" href="https://cert.phi-academy.com/map?member=f774e997-33af-454e-ac00-ba7906e629e3" target="_blank" rel="noopener" aria-label="Otvori Ivin profil na službenoj karti"><img src="/assets/photos/phi_karta_profil.jpg" alt="Profil na službenoj karti: Iva Šaravanja, PhiBrows Artist, Široki Brijeg" width="780" height="1688" loading="lazy"></a>
+        <div>
+          <span class="label">Službena karta</span>
+          <h2>Provjerite <em>sami</em></h2>
+          <p class="intro">Svaki PhiBrows Artist upisan je na službenu kartu akademije. Tamo me možete pronaći pod Bosna i Hercegovina, Široki Brijeg.</p>
+          <p>Kliknite na sliku ili na poveznicu ispod i otvorit će se moj profil na službenoj karti. U Širokom Brijegu je jedna oznaka, i to sam ja.</p>
+          <a class="more-link" href="https://cert.phi-academy.com/map?member=f774e997-33af-454e-ac00-ba7906e629e3" target="_blank" rel="noopener">Otvorite moj profil na karti</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap split">
+        <div>
+          <span class="label">S edukacije</span>
+          <h2>Prvi rad, <em>dlaka po dlaka</em></h2>
+          <p class="intro">Ovako je izgledao moj prvi rad na edukaciji, uz mentoricu koja prati svaki potez.</p>
+          <a class="more-link" href="/radovi">Pogledajte prije i poslije</a>
+        </div>
+        <figure class="video-fig"><video src="/assets/video/edukacija.mp4" poster="/assets/video/edukacija_poster.jpg" width="320" height="568" autoplay muted loop playsinline preload="metadata" aria-label="Iva radi microblading na edukaciji"></video></figure>
       </div>
     </section>
 
@@ -614,7 +689,44 @@ O_MENI = f"""{page_hero("O meni", "O meni", "Bok, ja sam <em>Iva.</em>", "Iva Š
 
 {cta("Upoznajmo se <em>na konzultacijama</em>", "Pogledat ćemo vaše obrve i dogovoriti oblik i boju.", secondary=("/radovi", "Pogledajte radove"))}"""
 
-RADOVI = f"""{page_hero("Radovi", "Radovi", "Moji <em>radovi</em>", "Obrve klijentica nakon PhiBrows microbladinga. Novi radovi dolaze na vrh.")}
+RADOVI = f"""{page_hero("Radovi", "Radovi", "Moji <em>radovi</em>", "Obrve klijentica nakon microbladinga. Novi radovi dolaze na vrh.")}
+
+    <section class="sec">
+      <div class="wrap">
+        <span class="label">Najnoviji rad</span>
+        <h2>Svježe <em>obrve</em></h2>
+        <p class="intro">Obrve odmah nakon tretmana. Dlačice su crtane jedna po jedna, u smjeru u kojem rastu prirodne obrve.</p>
+        <div class="fresh2">
+          <figure><a href="/assets/radovi/svjeze_obrve_1.jpg" target="_blank" rel="noopener"><img src="/assets/radovi/svjeze_obrve_1.jpg" alt="Obrve odmah nakon microbladinga, obje obrve i oči" width="1600" height="900" loading="lazy"></a></figure>
+          <figure><a href="/assets/radovi/svjeze_obrve_2.jpg" target="_blank" rel="noopener"><img src="/assets/radovi/svjeze_obrve_2.jpg" alt="Obrve izbliza, dlaka po dlaka" width="1600" height="900" loading="lazy"></a></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec white">
+      <div class="wrap split">
+        <div>
+          <span class="label">Iz rada</span>
+          <h2>Mjerenje, crtanje, <em>rezultat</em></h2>
+          <p class="intro">Kratki isječci s edukacije: označen oblik prije iscrtavanja, rad dlaku po dlaku i obrve na kraju tretmana.</p>
+          <a class="more-link" href="/microblading">Kako izgleda tretman</a>
+        </div>
+        <figure class="video-fig"><video src="/assets/video/iz_rada_2.mp4" poster="/assets/video/iz_rada_2_poster.jpg" width="352" height="624" autoplay muted loop playsinline preload="metadata" aria-label="Isječci iz rada: mjerenje, crtanje dlačica i gotove obrve"></video></figure>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <span class="label">S edukacije</span>
+        <h2>Od crteža <em>do obrva</em></h2>
+        <p class="intro">Svaki tretman ide istim redom: prvo gledamo vaše obrve, onda mjerim i crtam oblik, a dlačice radim tek kad oblik odobrite.</p>
+        <div class="steps3">
+          <figure><a href="/assets/radovi/k2_1_prije.jpg" target="_blank" rel="noopener"><img src="/assets/radovi/k2_1_prije.jpg" alt="Obrve prije tretmana" width="1600" height="900" loading="lazy"></a><figcaption><b>1</b> Prije</figcaption></figure>
+          <figure><a href="/assets/radovi/k2_2_crtez.jpg" target="_blank" rel="noopener"><img src="/assets/radovi/k2_2_crtez.jpg" alt="Izmjeren i nacrtan oblik obrva" width="1600" height="900" loading="lazy"></a><figcaption><b>2</b> Mjerenje i crtež</figcaption></figure>
+          <figure><a href="/assets/radovi/k2_3_poslije.jpg" target="_blank" rel="noopener"><img src="/assets/radovi/k2_3_poslije.jpg" alt="Obrve odmah nakon microbladinga" width="1600" height="900" loading="lazy"></a><figcaption><b>3</b> Odmah poslije</figcaption></figure>
+        </div>
+      </div>
+    </section>
 
     <section class="sec" id="obrve">
       <div class="wrap">
@@ -651,15 +763,15 @@ RADOVI = f"""{page_hero("Radovi", "Radovi", "Moji <em>radovi</em>", "Obrve klije
 
 {cta("Želite <em>ovakve obrve?</em>", "Rezervirajte konzultacije ili odmah prvi tretman.")}"""
 
-KONTAKT = f"""{page_hero("Kontakt", "Kontakt", "Kontakt <em>i lokacija</em>", "Salon je u Širokom Brijegu, u Ulici Ivana Zajca. Ovdje su karta, radno vrijeme i kontakt.")}
+KONTAKT = f"""{page_hero("Kontakt", "Kontakt", "Kontakt <em>i lokacija</em>", "Salon je u Širokom Brijegu, u Ulici pobijenih franjevaca 8a. Ovdje su karta, radno vrijeme i kontakt.")}
 
     <section class="sec">
       <div class="wrap split">
         <div>
           <span class="label">Adresa</span>
           <h2>Kako <em>do salona</em></h2>
-          <p class="intro">Ivana Zajca II-2, 88220 Široki Brijeg.</p>
-          <p>Gumb Upute do salona otvara navigaciju u Google ili Apple kartama.</p>
+          <p class="intro">Pobijenih franjevaca 8a, 88220 Široki Brijeg.</p>
+          <p>Salon je na drugom katu zgrade u kojoj je Parts tehnički pregled. Gumb Upute do salona otvara navigaciju u Google ili Apple kartama.</p>
         </div>
         <div>
           <span class="label">Prije dolaska</span>
@@ -673,11 +785,11 @@ KONTAKT = f"""{page_hero("Kontakt", "Kontakt", "Kontakt <em>i lokacija</em>", "S
       </div>
     </section>
 
-    <section class="sec on-black bg-dark on-dark contact-page" id="kontakt">
+    <section class="sec contact-page" id="kontakt">
       <div class="wrap contact-grid">
         <div class="contact-head">
           <span class="label">Kontakt</span>
-          <h2>Vidimo <em>se uskoro</em></h2>
+          <h2>Adresa i radno vrijeme</h2>
         </div>
         <ul class="contact-list" id="contact-list"></ul>
         <a class="map-wrap" id="map-link" data-route target="_blank" rel="noopener" aria-label="Otvori upute do salona u Google kartama">
@@ -691,7 +803,7 @@ KONTAKT = f"""{page_hero("Kontakt", "Kontakt", "Kontakt <em>i lokacija</em>", "S
       </div>
     </section>
 
-    <section class="sec white">
+{photo_split("/assets/photos/iva.jpg", "Iva Šaravanja", "Vidimo se", "Dočekat ću vas <em>u salonu</em>", "Na prvom terminu imamo vremena za razgovor. Pogledat ćemo vaše obrve i zajedno dogovoriti oblik i boju.", ("/o-meni", "Više o meni"), w=864, h=1080, cls="sec", portrait=True)}    <section class="sec white">
       <div class="wrap">
         <span class="label">Pitanja</span>
         <h2>Prije nego <em>pišete</em></h2>
@@ -707,7 +819,7 @@ KONTAKT = f"""{page_hero("Kontakt", "Kontakt", "Kontakt <em>i lokacija</em>", "S
 
 {cta("Rezervirajte <em>online</em>", "Odaberite uslugu i vrijeme koje vam odgovara.")}"""
 
-REZERVIRAJ = f"""{page_hero("Rezerviraj", "Rezervacija", "Rezervirajte <em>svoj termin</em>", "Odaberite uslugu, dan i vrijeme. Potvrdu dobivate emailom.")}
+REZERVIRAJ = f"""{page_hero("Rezerviraj", "Rezervacija", "Online rezervacija", "Odaberite uslugu, dan i vrijeme. Potvrdu dobivate emailom.")}
 
     <section class="sec white sp-booking" id="rezervacija">
       <div class="wrap">
@@ -717,13 +829,13 @@ REZERVIRAJ = f"""{page_hero("Rezerviraj", "Rezervacija", "Rezervirajte <em>svoj 
 
     <section class="sec">
       <div class="wrap cards">
-        <div class="card"><span class="num">1</span><h3>Prvi put?</h3><p>Ako niste sigurni je li microblading za vas, odaberite konzultacije.</p><a class="more-link" href="/phibrows">O tretmanu</a></div>
+        <div class="card"><span class="num">1</span><h3>Prvi put?</h3><p>Ako niste sigurni je li microblading za vas, odaberite konzultacije.</p><a class="more-link" href="/microblading">O tretmanu</a></div>
         <div class="card"><span class="num">2</span><h3>Priprema</h3><p>Dan prije bez alkohola, tjedan prije bez bojanja i depilacije obrva.</p><a class="more-link" href="/njega">Upute</a></div>
         <div class="card"><span class="num">3</span><h3>Korekcija</h3><p>Rezervirajte je kad obrve zacijele, obično za mjesec do mjesec i pol.</p><a class="more-link" href="/usluge">Usluge</a></div>
       </div>
     </section>
 
-    <section class="sec on-black">
+{photo_band("/assets/radovi/svjeze_obrve_1.jpg", "Obrve odmah nakon microbladinga", "Rezervirajte termin i dogovorimo oblik na konzultacijama", pos="50% 35%")}    <section class="sec on-black">
       <div class="wrap">
         <span class="label">Česta pitanja</span>
         <h2>O <em>rezervaciji</em></h2>
@@ -738,14 +850,14 @@ REZERVIRAJ = f"""{page_hero("Rezerviraj", "Rezervacija", "Rezervirajte <em>svoj 
     </section>"""
 
 PAGES = [
-    ("index", "so pure brows · PhiBrows microblading · Široki Brijeg", "PhiBrows microblading u Širokom Brijegu. Iva Šaravanja, PhiBrows Artist. Prirodne obrve dlaka po dlaka, rezervacija online.", "/", HOME),
-    ("phibrows", "PhiBrows microblading · so pure brows", "Što je PhiBrows microblading, kako izgleda tretman, kome odgovara i česta pitanja.", "/phibrows", PHIBROWS),
+    ("index", "so pure brows · Microblading · Široki Brijeg", "Microblading u Širokom Brijegu. Iva Šaravanja, PhiBrows Artist. Prirodne obrve dlaka po dlaka, rezervacija online.", "/", HOME),
+    ("microblading", "Microblading · so pure brows", "Što je microblading, kako izgleda tretman, kome odgovara i česta pitanja.", "/microblading", PHIBROWS),
     ("usluge", "Usluge i cijene · so pure brows", "Microblading, korekcija, osvježenje i konzultacije: cijene, trajanje i priprema.", "/usluge", USLUGE),
     ("njega", "Njega nakon microbladinga · so pure brows", "Upute prije tretmana i njega obrva tijekom zacjeljivanja, dan po dan.", "/njega", NJEGA),
     ("o-meni", "O meni · Iva Šaravanja · so pure brows", "Iva Šaravanja, PhiBrows Artist iz Širokog Brijega.", "/o-meni", O_MENI),
-    ("radovi", "Radovi · so pure brows", "Obrve klijentica nakon PhiBrows microbladinga, prije i poslije.", "/radovi", RADOVI),
+    ("radovi", "Radovi · so pure brows", "Obrve klijentica nakon microbladinga, prije i poslije.", "/radovi", RADOVI),
     ("kontakt", "Kontakt i lokacija · so pure brows", "Adresa, karta, radno vrijeme i kontakt salona u Širokom Brijegu.", "/kontakt", KONTAKT),
-    ("rezerviraj", "Rezervacija termina · so pure brows", "Rezervirajte termin za PhiBrows microblading online.", "/rezerviraj", REZERVIRAJ),
+    ("rezerviraj", "Rezervacija termina · so pure brows", "Rezervirajte termin za microblading online.", "/rezerviraj", REZERVIRAJ),
 ]
 
 for slug, title, desc, active, body in PAGES:

@@ -205,18 +205,18 @@ function renderHtml({ subject, lines }, business) {
   const muted = 'color:#6E6763';
   const body = lines.map((l) => {
     if (typeof l === 'string') return `<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#1C1A1A">${l}</p>`;
-    if (l.box) return `<table role="presentation" width="100%" style="margin:4px 0 20px;border-top:1px solid #E3DBD4;border-bottom:1px solid #E3DBD4"><tr><td style="padding:14px 0">${l.box.map((x, i) => `<div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:${i === 0 ? 19 : 15}px;line-height:1.6;color:${i === 0 ? '#1C1A1A' : '#6E6763'}">${escHtml(x)}</div>`).join('')}</td></tr></table>`;
+    if (l.box) return `<table role="presentation" width="100%" style="margin:4px 0 20px;border-top:1px solid #E3DBD4;border-bottom:1px solid #E3DBD4"><tr><td style="padding:14px 0">${l.box.map((x, i) => `<div style="font-family:Marcellus,Georgia,serif;font-size:${i === 0 ? 19 : 15}px;line-height:1.6;color:${i === 0 ? '#1C1A1A' : '#6E6763'}">${escHtml(x)}</div>`).join('')}</td></tr></table>`;
     if (l.button) return `<p style="margin:0 0 16px"><a href="${l.href}" style="display:inline-block;padding:12px 26px;border-radius:999px;font-size:13px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;${l.secondary ? 'border:1px solid #1C1A1A;color:#1C1A1A' : 'background:#1C1A1A;color:#F4EFEA'}">${escHtml(l.button)}</a></p>`;
     return '';
   }).join('');
   return `<!doctype html><html lang="hr"><head><meta charset="utf-8"><meta http-equiv="Content-Language" content="hr"><meta name="viewport" content="width=device-width"><title>${escHtml(subject)}</title></head>
-<body style="margin:0;padding:0;background:#F4EFEA;font-family:Manrope,'Helvetica Neue',Arial,sans-serif">
+<body style="margin:0;padding:0;background:#F4EFEA;font-family:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif">
 <table role="presentation" width="100%" style="background:#F4EFEA"><tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="100%" style="max-width:560px;background:#FFFFFF">
 <tr><td align="center" style="padding:32px 32px 8px"><img src="${base}${LOGO_PATH}" width="240" alt="so pure brows" style="display:block;width:240px;max-width:80%;height:auto"></td></tr>
 <tr><td style="padding:24px 32px 8px">${body}</td></tr>
 <tr><td style="padding:16px 32px 32px;border-top:1px solid #E3DBD4;font-size:12px;line-height:1.7;color:#6E6763;text-align:center">
-so pure brows · Microblading · PhiBrows · ${escHtml(business.city)}<br>${a(telHref(business.phone), business.phone, muted)} · ${a(business.instagramUrl, business.instagram, muted)}
+so pure brows · Microblading · ${escHtml(business.city)}<br>${a(telHref(business.phone), business.phone, muted)} · ${a(business.instagramUrl, business.instagram, muted)}
 </td></tr></table></td></tr></table></body></html>`;
 }
 
@@ -233,7 +233,7 @@ function renderText({ lines }, business) {
     if (l.button) return `${l.button}: ${l.href}`;
     return '';
   }).join('\n\n');
-  return `${t}\n\n—\nso pure brows · Microblading · PhiBrows · ${business.city}\n${business.phone} · ${business.instagram}`;
+  return `${t}\n\n—\nso pure brows · Microblading · ${business.city}\n${business.phone} · ${business.instagram}`;
 }
 
 export function buildCustom(subject, lines, business) {

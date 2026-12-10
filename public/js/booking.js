@@ -476,12 +476,12 @@ function setupMailPick() {
 }
 
 // Zadana fotografija za „O meni”; postavlja se tek kad se zna je li Iva dodala svoju (da se ne učitaju obje)
-const ABOUT_DEFAULT = '';
+const ABOUT_DEFAULT = '/assets/photos/iva_s_certifikatom.jpg';
 function showAboutPhoto(src) {
   storage('sp_about', src); // idući put se ista fotografija prikaže odmah (vidi index.html)
   if (!src) { $('#about-photo').innerHTML = '<div class="photo-ph"><img src="/assets/logo/sopure_znak_svijetli.svg" alt="" width="160" height="160"><span>Fotografija uskoro</span></div>'; return; }
   if ($('#about-photo img')?.getAttribute('src') === src) return; // već je tu – ne treperi
-  $('#about-photo').innerHTML = `<img src="${esc(src)}" alt="Iva Šaravanja" width="1080" height="1350">`;
+  $('#about-photo').innerHTML = `<img src="${esc(src)}" alt="Iva Šaravanja" width="1451" height="1276">`;
 }
 
 function renderGallery() {
@@ -504,9 +504,13 @@ function renderGallery() {
 
 // ---------- radovi: obrve prije i poslije, šminka i lookovi ----------
 const W = '/assets/radovi/';
-// Zadanih radova nema: Iva dodaje svoje u administraciji (Postavke → Radovi)
-const BROWS = [];
-const LOOKS = [];
+// Radovi s prve edukacije; nove Iva dodaje u administraciji (Postavke → Radovi) i oni idu ispred ovih
+const BROWS = [
+  { before: 'ba3_prije.jpg', after: 'ba3_poslije.jpg' },
+  { before: 'ba1_prije.jpg', after: 'ba1_poslije.jpg' },
+  { before: 'ba2_prije.jpg', after: 'ba2_poslije.jpg' },
+];
+const LOOKS = []; // galerija se prikazuje tek kad Iva doda radove u administraciji
 // Svaka sekcija ima svoj niz fotografija i svoje brojanje (1 / 2, 1 / 4 …)
 let lbGroups = {};
 let lbGroup = '';
@@ -530,12 +534,15 @@ function renderWorks(lookUploads = [], browUploads = []) {
     ]),
     lookovi: [...lookUploads, ...LOOKS.map((f) => ({ src: W + f, alt: 'Rad' }))].map((it, n) => ({ ...it, alt: `${it.alt} ${n + 1}`, cap: '' })),
   };
+  const lookSec = document.getElementById('lookovi');
+  if (lookSec) lookSec.hidden = !lbGroups.lookovi.length;
   const hide = (group, n) => (n >= SHOW_STEP[group] ? ' hidden' : '');
   $('#ba-list').innerHTML = brows.map((_, n) => `<div class="ba"${hide('obrve', n)}>${workHtml('obrve', 2 * n, '<span class="tag">Prije</span>')}${workHtml('obrve', 2 * n + 1, '<span class="tag after">Poslije</span>')}</div>`).join('');
   $('#looks').innerHTML = lbGroups.lookovi.map((_, i) => workHtml('lookovi', i).replace('<button', `<button${hide('lookovi', i)}`)).join('');
   // Dok nema radova, umjesto prazne mreže ide kratka poruka
-  if (!brows.length) $('#ba-list').innerHTML = '<p class="works-empty">Prvi radovi uskoro. Pratite ih i na Instagramu.</p>';
-  if (!lbGroups.lookovi.length) $('#looks').innerHTML = '<p class="works-empty">Fotografije radova uskoro.</p>';
+  const soon = (n, text) => `<div class="works-ph">${'<div class="tile"><img src="/assets/logo/sopure_obrva.svg" alt="" width="120" height="24"><span>Uskoro</span></div>'.repeat(n)}<p class="works-empty">${text}</p></div>`;
+  if (!brows.length) $('#ba-list').innerHTML = soon(2, 'Prve fotografije prije i poslije dolaze uskoro.');
+  if (!lbGroups.lookovi.length) $('#looks').innerHTML = soon(3, 'Fotografije radova dolaze uskoro.');
   for (const [group, list] of [['obrve', '#ba-list'], ['lookovi', '#looks']]) {
     const btn = $(`[data-more="${group}"]`);
     btn.hidden = !$(`${list} > [hidden]`);
