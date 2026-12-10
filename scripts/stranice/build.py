@@ -46,7 +46,7 @@ HAIR_CLIP = (_DATA / "obrva_oblik.txt").read_text().strip()
 HAIRS = [h for h in (_DATA / "obrva_dlacice.txt").read_text().split("\n") if h.strip()]
 
 
-def hair_brow(cid, x, y, scale, sw=2.3, animate=False, total_ms=2200, start_ms=600):
+def hair_brow(cid, x, y, scale, sw=2.3, animate=False, total_ms=2200, start_ms=600, color="#E6B1A5"):
     n = len(HAIRS)
     if animate:
         paths = "".join(
@@ -58,7 +58,7 @@ def hair_brow(cid, x, y, scale, sw=2.3, animate=False, total_ms=2200, start_ms=6
     return (
         f'<g transform="translate({x},{y}) scale({scale})">'
         f'<defs><clipPath id="{cid}"><path d="{HAIR_CLIP}"/></clipPath></defs>'
-        f'<g class="hairs" clip-path="url(#{cid})" fill="none" stroke="#E6B1A5" '
+        f'<g class="hairs" clip-path="url(#{cid})" fill="none" stroke="{color}" '
         f'stroke-width="{sw}" stroke-linecap="round">{paths}</g></g>'
     )
 
@@ -89,7 +89,8 @@ def ratio_svg():
     """Obrva s oznakama početka, luka i kraja (mjerenje prema zlatnom rezu)."""
     x0, x1 = 30, 410
     xp = x0 + (x1 - x0) * PEAK
-    d = brow_path(x0, x1, 170, 74, 30)
+    sc = round((x1 - x0) / 468, 4)
+    brow = hair_brow("hb-ratio", round(x0 - 6 * sc, 1), round(95 - 3 * sc, 1), sc, sw=2.6, color="#C98B7F")
     lines = "".join(
         f'<line x1="{x:.0f}" y1="40" x2="{x:.0f}" y2="214" stroke="#9C9A99" stroke-dasharray="3 5"/>'
         f'<text x="{x:.0f}" y="238" text-anchor="middle">{t}</text>'
@@ -104,7 +105,7 @@ def ratio_svg():
     return (
         '<svg viewBox="0 0 440 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Obrva s oznakama početka, luka i kraja u omjeru zlatnog reza">'
         f'<g font-family="Hanken Grotesk, sans-serif" font-size="17" fill="#6E6763">{lines}{arrows}</g>'
-        f'<path d="{d}" fill="#E6B1A5"/></svg>'
+        f'{brow}</svg>'
     )
 
 
