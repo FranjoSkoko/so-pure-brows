@@ -187,6 +187,34 @@ MENU_JS = """  <script>
   </script>"""
 
 
+
+def photo_band(src, alt, cap, w=1600, h=900, pos="50% 40%"):
+    return f"""    <section class="sec photo-band-sec">
+      <div class="wrap">
+        <figure class="photo-band"><img src="{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy" style="object-position:{pos}"><figcaption>{cap}</figcaption></figure>
+      </div>
+    </section>
+
+"""
+
+
+def photo_split(src, alt, label, h2, text, link=None, w=1600, h=900, cls="sec white", portrait=False):
+    more = f'\n          <a class="more-link" href="{link[0]}">{link[1]}</a>' if link else ""
+    pc = " portrait" if portrait else ""
+    return f"""    <section class="{cls}">
+      <div class="wrap photo-split{pc}">
+        <figure><img src="{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy"></figure>
+        <div>
+          <span class="label">{label}</span>
+          <h2>{h2}</h2>
+          <p class="intro">{text}</p>{more}
+        </div>
+      </div>
+    </section>
+
+"""
+
+
 def page_hero(crumb, label, title, lead):
     crumbs = f'<p class="crumbs"><a href="/">Početna</a> / {crumb}</p>'
     return f"""    <section class="sp-page-hero">
@@ -416,7 +444,7 @@ PHIBROWS = f"""{page_hero("Microblading", "Tretman", "Microblading <em>dlaka po 
       </div>
     </section>
 
-    <section class="sec on-black">
+{photo_split("/assets/radovi/k2_2_crtez.jpg", "Nacrtan oblik obrva prije iscrtavanja dlačica", "Prvo crtež", "Oblik vidite <em>prije prve dlačice</em>", "Obrve prvo izmjerim i nacrtam olovkom. Dlačice počinjem raditi tek kad ste zadovoljni oblikom i kad ga vidite u ogledalu.", ("/radovi", "Pogledajte radove"))}    <section class="sec on-black">
       <div class="wrap">
         <span class="label">Tijek tretmana</span>
         <h2>Četiri <em>koraka</em></h2>
@@ -426,7 +454,7 @@ PHIBROWS = f"""{page_hero("Microblading", "Tretman", "Microblading <em>dlaka po 
       </div>
     </section>
 
-    <section class="sec white">
+{photo_band("/assets/radovi/svjeze_obrve_2.jpg", "Obrve izbliza odmah nakon microbladinga", "Dlačice izbliza, odmah nakon tretmana")}    <section class="sec white">
       <div class="wrap split">
         <div>
           <span class="label">Kome odgovara</span>
@@ -477,7 +505,7 @@ USLUGE = f"""{page_hero("Usluge", "Usluge i cijene", "Usluge <em>i cijene</em>",
       </div>
     </section>
 
-    <section class="sec">
+{photo_band("/assets/radovi/k2_3_poslije.jpg", "Obrve odmah nakon prvog tretmana", "Prvi tretman, odmah poslije", pos="50% 45%")}    <section class="sec">
       <div class="wrap">
         <span class="label">Što dobivate</span>
         <h2>Što je <em>uključeno</em></h2>
@@ -559,7 +587,7 @@ NJEGA = f"""{page_hero("Njega", "Njega", "Njega <em>nakon tretmana</em>", "Kako 
       </div>
     </section>
 
-    <section class="sec on-black">
+{photo_split("/assets/radovi/svjeze_obrve_1.jpg", "Svježe obrve nekoliko minuta nakon tretmana", "Prvi dani", "Odmah nakon tretmana <em>obrve su tamnije</em>", "Ovako obrve izgledaju odmah nakon tretmana. Kroz desetak dana boja se smiri i dlačice postanu mekše, a pravi rezultat vidi se na korekciji.", cls="sec")}    <section class="sec on-black">
       <div class="wrap split">
         <div>
           <span class="label">Prvih 10 dana</span>
@@ -774,7 +802,7 @@ KONTAKT = f"""{page_hero("Kontakt", "Kontakt", "Kontakt <em>i lokacija</em>", "S
       </div>
     </section>
 
-    <section class="sec white">
+{photo_split("/assets/photos/iva.jpg", "Iva Šaravanja", "Vidimo se", "Dočekat ću vas <em>u salonu</em>", "Na prvom terminu imamo vremena za razgovor. Pogledat ćemo vaše obrve i zajedno dogovoriti oblik i boju.", ("/o-meni", "Više o meni"), w=864, h=1080, cls="sec", portrait=True)}    <section class="sec white">
       <div class="wrap">
         <span class="label">Pitanja</span>
         <h2>Prije nego <em>pišete</em></h2>
@@ -806,7 +834,7 @@ REZERVIRAJ = f"""{page_hero("Rezerviraj", "Rezervacija", "Online rezervacija", "
       </div>
     </section>
 
-    <section class="sec on-black">
+{photo_band("/assets/radovi/svjeze_obrve_1.jpg", "Obrve odmah nakon microbladinga", "Rezervirajte termin i dogovorimo oblik na konzultacijama", pos="50% 35%")}    <section class="sec on-black">
       <div class="wrap">
         <span class="label">Česta pitanja</span>
         <h2>O <em>rezervaciji</em></h2>
