@@ -506,10 +506,11 @@ function renderGallery() {
 const W = '/assets/radovi/';
 // Radovi s prve edukacije; nove Iva dodaje u administraciji (Postavke → Radovi) i oni idu ispred ovih
 const BROWS = [
+  { before: 'ba3_prije.jpg', after: 'ba3_poslije.jpg' },
   { before: 'ba1_prije.jpg', after: 'ba1_poslije.jpg' },
   { before: 'ba2_prije.jpg', after: 'ba2_poslije.jpg' },
 ];
-const LOOKS = ['gotove_1.jpg'];
+const LOOKS = []; // galerija se prikazuje tek kad Iva doda radove u administraciji
 // Svaka sekcija ima svoj niz fotografija i svoje brojanje (1 / 2, 1 / 4 …)
 let lbGroups = {};
 let lbGroup = '';
@@ -533,6 +534,8 @@ function renderWorks(lookUploads = [], browUploads = []) {
     ]),
     lookovi: [...lookUploads, ...LOOKS.map((f) => ({ src: W + f, alt: 'Rad' }))].map((it, n) => ({ ...it, alt: `${it.alt} ${n + 1}`, cap: '' })),
   };
+  const lookSec = document.getElementById('lookovi');
+  if (lookSec) lookSec.hidden = !lbGroups.lookovi.length;
   const hide = (group, n) => (n >= SHOW_STEP[group] ? ' hidden' : '');
   $('#ba-list').innerHTML = brows.map((_, n) => `<div class="ba"${hide('obrve', n)}>${workHtml('obrve', 2 * n, '<span class="tag">Prije</span>')}${workHtml('obrve', 2 * n + 1, '<span class="tag after">Poslije</span>')}</div>`).join('');
   $('#looks').innerHTML = lbGroups.lookovi.map((_, i) => workHtml('lookovi', i).replace('<button', `<button${hide('lookovi', i)}`)).join('');

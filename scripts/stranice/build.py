@@ -350,13 +350,15 @@ HOME = f"""    <section class="sp-hero">
       </div>
     </section>
 
-    <section class="sec sand" id="lookovi">
+    <section class="sec sand" id="radovi-najava">
       <div class="wrap">
         <span class="label">Radovi</span>
         <h2>Obrve <em>mojih klijentica</em></h2>
-        <div class="looks" id="looks"></div>
-        <div class="more"><button type="button" class="btn btn-outline" data-more="lookovi" hidden>Više radova</button></div>
-        <p><a class="more-link" href="/radovi">Svi radovi</a></p>
+        <div class="fresh2">
+          <figure><a href="/radovi"><img src="/assets/radovi/svjeze_obrve_1.jpg" alt="Obrve odmah nakon microbladinga" width="1600" height="900" loading="lazy"></a></figure>
+          <figure><a href="/radovi"><img src="/assets/radovi/k2_3_poslije.jpg" alt="Obrve odmah nakon microbladinga, druga klijentica" width="1600" height="900" loading="lazy"></a></figure>
+        </div>
+        <p><a class="more-link" href="/radovi">Svi radovi, prije i poslije</a></p>
       </div>
     </section>
 
@@ -665,10 +667,9 @@ RADOVI = f"""{page_hero("Radovi", "Radovi", "Moji <em>radovi</em>", "Obrve klije
         <span class="label">Najnoviji rad</span>
         <h2>Svježe <em>obrve</em></h2>
         <p class="intro">Obrve odmah nakon tretmana. Dlačice su crtane jedna po jedna, u smjeru u kojem rastu prirodne obrve.</p>
-        <div class="fresh">
-          <figure class="f-main"><a href="/assets/radovi/svjeze_1_lice.jpg" target="_blank" rel="noopener"><img src="/assets/radovi/svjeze_1_lice.jpg" alt="Klijentica s obrvama odmah nakon microbladinga" width="900" height="1200" loading="lazy"></a></figure>
-          <figure><a href="/assets/radovi/svjeze_2_izbliza.jpg" target="_blank" rel="noopener"><img src="/assets/radovi/svjeze_2_izbliza.jpg" alt="Obje obrve izbliza, dlaka po dlaka" width="1600" height="900" loading="lazy"></a></figure>
-          <figure><a href="/assets/radovi/svjeze_3_detalj.jpg" target="_blank" rel="noopener"><img src="/assets/radovi/svjeze_3_detalj.jpg" alt="Detalj dlačica na obrvama" width="1600" height="1344" loading="lazy"></a></figure>
+        <div class="fresh2">
+          <figure><a href="/assets/radovi/svjeze_obrve_1.jpg" target="_blank" rel="noopener"><img src="/assets/radovi/svjeze_obrve_1.jpg" alt="Obrve odmah nakon microbladinga, obje obrve i oči" width="1600" height="900" loading="lazy"></a></figure>
+          <figure><a href="/assets/radovi/svjeze_obrve_2.jpg" target="_blank" rel="noopener"><img src="/assets/radovi/svjeze_obrve_2.jpg" alt="Obrve izbliza, dlaka po dlaka" width="1600" height="900" loading="lazy"></a></figure>
         </div>
       </div>
     </section>
@@ -678,22 +679,22 @@ RADOVI = f"""{page_hero("Radovi", "Radovi", "Moji <em>radovi</em>", "Obrve klije
         <div>
           <span class="label">Iz rada</span>
           <h2>Mjerenje, crtanje, <em>rezultat</em></h2>
-          <p class="intro">Kratki isječci s edukacije: označen oblik prije iscrtavanja, rad pod povećalom i obrve na kraju tretmana.</p>
+          <p class="intro">Kratki isječci s edukacije: označen oblik prije iscrtavanja, rad dlaku po dlaku i obrve na kraju tretmana.</p>
           <a class="more-link" href="/microblading">Kako izgleda tretman</a>
         </div>
-        <figure class="video-fig"><video src="/assets/video/iz_rada.mp4" poster="/assets/video/iz_rada_poster.jpg" width="352" height="624" autoplay muted loop playsinline preload="metadata" aria-label="Isječci iz rada: mjerenje, crtanje dlačica i gotove obrve"></video></figure>
+        <figure class="video-fig"><video src="/assets/video/iz_rada_2.mp4" poster="/assets/video/iz_rada_2_poster.jpg" width="352" height="624" autoplay muted loop playsinline preload="metadata" aria-label="Isječci iz rada: mjerenje, crtanje dlačica i gotove obrve"></video></figure>
       </div>
     </section>
 
     <section class="sec">
       <div class="wrap">
-        <span class="label">Prvi rad s edukacije</span>
+        <span class="label">S edukacije</span>
         <h2>Od crteža <em>do obrva</em></h2>
         <p class="intro">Svaki tretman ide istim redom: prvo gledamo vaše obrve, onda mjerim i crtam oblik, a dlačice radim tek kad oblik odobrite.</p>
         <div class="steps3">
-          <figure><a href="/assets/radovi/od_crteza_1_prije.jpg" target="_blank" rel="noopener"><img src="/assets/radovi/od_crteza_1_prije.jpg" alt="Obrve prije tretmana" width="1600" height="900" loading="lazy"></a><figcaption><b>1</b> Prije</figcaption></figure>
-          <figure><a href="/assets/radovi/od_crteza_2_crtanje.jpg" target="_blank" rel="noopener"><img src="/assets/radovi/od_crteza_2_crtanje.jpg" alt="Izmjeren i nacrtan oblik obrva prije iscrtavanja" width="1600" height="900" loading="lazy"></a><figcaption><b>2</b> Mjerenje i crtež</figcaption></figure>
-          <figure><a href="/assets/radovi/od_crteza_3_poslije.jpg" target="_blank" rel="noopener"><img src="/assets/radovi/od_crteza_3_poslije.jpg" alt="Obrve odmah nakon microbladinga" width="1600" height="900" loading="lazy"></a><figcaption><b>3</b> Odmah poslije</figcaption></figure>
+          <figure><a href="/assets/radovi/k2_1_prije.jpg" target="_blank" rel="noopener"><img src="/assets/radovi/k2_1_prije.jpg" alt="Obrve prije tretmana" width="1600" height="900" loading="lazy"></a><figcaption><b>1</b> Prije</figcaption></figure>
+          <figure><a href="/assets/radovi/k2_2_crtez.jpg" target="_blank" rel="noopener"><img src="/assets/radovi/k2_2_crtez.jpg" alt="Izmjeren i nacrtan oblik obrva" width="1600" height="900" loading="lazy"></a><figcaption><b>2</b> Mjerenje i crtež</figcaption></figure>
+          <figure><a href="/assets/radovi/k2_3_poslije.jpg" target="_blank" rel="noopener"><img src="/assets/radovi/k2_3_poslije.jpg" alt="Obrve odmah nakon microbladinga" width="1600" height="900" loading="lazy"></a><figcaption><b>3</b> Odmah poslije</figcaption></figure>
         </div>
       </div>
     </section>
