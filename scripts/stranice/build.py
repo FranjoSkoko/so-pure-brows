@@ -590,7 +590,7 @@ O_MENI = f"""{page_hero("O meni", "O meni", "Iva Šaravanja", "PhiBrows Artist i
           <h2>PhiBrows <em>Artist</em></h2>
           <p class="intro">Naziv se dobiva nakon završene edukacije. Radim samo s odobrenim alatima i pigmentima.</p>
         </div>
-        <figure class="figure"><img src="/assets/photos/certifikat_izbliza.jpg" alt="Ivin PhiBrows certifikat" width="1200" height="845" loading="lazy"></figure>
+        <figure class="figure"><img src="/assets/photos/certifikat.jpg" alt="Certifikat PhiBrows Artist, Iva Šaravanja, 4. 12. 2026." width="1200" height="855" loading="lazy"></figure>
       </div>
     </section>
 
