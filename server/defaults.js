@@ -15,9 +15,9 @@ export const DEFAULT_SETTINGS = {
   business: {
     name: 'so pure brows',
     owner: 'Iva Šaravanja',
-    address: 'Ivana Zajca II-2',
+    address: 'Pobijenih Franjevaca',
     // Što se traži na Google karti (naziv mjesta ili koordinate "43.38, 17.59")
-    mapQuery: '43.3751761, 17.6075204', // isti salon kao Barbara Skoko Beauty
+    mapQuery: '43.372547, 17.604634', // Ivin salon (pin od Franje, 10. 12. 2026.)
     city: 'Široki Brijeg',
     phone: '',
     whatsapp: '',
