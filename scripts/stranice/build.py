@@ -39,25 +39,49 @@ def brow_path(x0, x1, base, lift, thick):
     return f'{BROW_D}" transform="translate({x0} {base - 104 * sy:.1f}) scale({sx:.4f} {sy:.4f})'
 
 
+# Obrva dlaka po dlaka, bez podloge (ista kao u prijedlogu loga od 9. 12. 2026.).
+# Koordinate oko 0..480 x 0..115; dlačice idu od glave prema repu.
+_DATA = Path(__file__).parent / "data"
+HAIR_CLIP = (_DATA / "obrva_oblik.txt").read_text().strip()
+HAIRS = [h for h in (_DATA / "obrva_dlacice.txt").read_text().split("\n") if h.strip()]
+
+
+def hair_brow(cid, x, y, scale, sw=2.3, animate=False, total_ms=2200, start_ms=600):
+    n = len(HAIRS)
+    if animate:
+        paths = "".join(
+            f'<path pathLength="1" style="--d:{start_ms + int(i * total_ms / n)}ms" d="{h}"/>'
+            for i, h in enumerate(HAIRS)
+        )
+    else:
+        paths = f'<path d="{" ".join(HAIRS)}"/>'
+    return (
+        f'<g transform="translate({x},{y}) scale({scale})">'
+        f'<defs><clipPath id="{cid}"><path d="{HAIR_CLIP}"/></clipPath></defs>'
+        f'<g class="hairs" clip-path="url(#{cid})" fill="none" stroke="#E6B1A5" '
+        f'stroke-width="{sw}" stroke-linecap="round">{paths}</g></g>'
+    )
+
+
 def hero_art():
     x0, x1 = 40, 480
     xp = x0 + (x1 - x0) * PEAK
-    d = brow_path(x0, x1, 230, 82, 34)
     guides = "".join(
         f'<line class="g" x1="{x:.0f}" y1="70" x2="{x:.0f}" y2="290" stroke="#9C9A99" stroke-dasharray="2 6"/>'
         for x in (x0, xp, x1)
     )
+    sc = (x1 - x0) / 474
     return (
-        '<svg class="brow-art" viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'
+        '<svg class="brow-art crta" viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'
         f'{guides}<line class="g" x1="{x0}" y1="290" x2="{x1}" y2="290" stroke="#9C9A99" stroke-width=".8"/>'
-        f'<path class="b" d="{d}" fill="#E6B1A5"/></svg>'
+        f'{hair_brow("hb-hero", x0 - 6 * sc, 120, round(sc, 4), sw=2.5, animate=True)}</svg>'
     )
 
 
 HERO_BROW = hero_art()
 SMALL_BROW = (
-    '<svg viewBox="0 0 420 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'
-    f'<path d="{brow_path(20, 400, 140, 70, 28)}" fill="#E6B1A5"/></svg>'
+    '<svg viewBox="0 0 490 125" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'
+    f'{hair_brow("hb-orn", 4, 4, 1, sw=2.6)}</svg>'
 )
 
 
