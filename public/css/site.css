@@ -286,3 +286,17 @@ main { counter-reset: sek; }
 .cta-band .btn:hover { background: transparent; color: var(--black); border-color: var(--black); }
 .cta-band .btn-outline { background: transparent; color: var(--black); border-color: rgba(28, 26, 26, .45); }
 .cta-band .btn-outline:hover { border-color: var(--black); color: var(--black); }
+
+/* Glavni gumb naglašen, oba gumba iste veličine (Franjo, 12. 12. 2026.) */
+.sp-hero .actions, .cta-band .actions { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; }
+.sp-hero .actions .btn, .cta-band .actions .btn { justify-content: center; text-align: center; width: 100%; white-space: nowrap; }
+.sp-hero .btn:not(.btn-outline) { background: var(--powder); border-color: var(--powder); color: var(--black); font-weight: 600; }
+.sp-hero .btn:not(.btn-outline):hover { background: var(--cream); border-color: var(--cream); color: var(--black); }
+.sp-hero .btn-outline { color: var(--cream); border-color: rgba(244, 239, 234, .45); }
+@media (max-width: 640px) {
+  .sp-hero .actions, .cta-band .actions { display: grid; grid-auto-flow: row; width: 100%; }
+}
+@media (min-width: 641px) {
+  .sp-hero .actions, .cta-band .actions { grid-auto-columns: 280px; }
+  .sp-hero .actions .btn, .cta-band .actions .btn { padding-left: 16px; padding-right: 16px; }
+}
