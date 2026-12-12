@@ -384,10 +384,9 @@ HOME = f"""    <section class="sp-hero">
       <div class="wrap">
         <span class="label">Radovi</span>
         <h2>Obrve <em>mojih klijentica</em></h2>
-        <div class="fresh2 fresh3">
+        <div class="fresh2">
           <figure><a href="/radovi"><img src="/assets/radovi/svjeze_obrve_1.jpg" alt="Obrve odmah nakon microbladinga" width="1600" height="900" loading="lazy"></a></figure>
           <figure><a href="/radovi"><img src="/assets/radovi/k2_3_poslije.jpg" alt="Obrve odmah nakon microbladinga, druga klijentica" width="1600" height="900" loading="lazy"></a></figure>
-          <figure><a href="/radovi"><img src="/assets/radovi/k3_poslije.jpg" alt="Obrve nakon microbladinga, treća klijentica" width="1280" height="718" loading="lazy"></a></figure>
         </div>
         <p><a class="more-link" href="/radovi">Svi radovi, prije i poslije</a></p>
       </div>

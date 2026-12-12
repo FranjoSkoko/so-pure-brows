@@ -300,5 +300,3 @@ main { counter-reset: sek; }
   .sp-hero .actions, .cta-band .actions { grid-auto-columns: 280px; }
   .sp-hero .actions .btn, .cta-band .actions .btn { padding-left: 16px; padding-right: 16px; }
 }
-.fresh2.fresh3 { grid-template-columns: repeat(3, 1fr); }
-@media (max-width: 760px) { .fresh2.fresh3 { grid-template-columns: minmax(0, 1fr); } }
