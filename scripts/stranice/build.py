@@ -157,6 +157,7 @@ FOOTER = """  <footer class="sp-footer">
         <ul>
           <li>Pobijenih franjevaca 8a</li>
           <li>88220 Široki Brijeg</li>
+          <li><a href="tel:+38763160277">063 160 277</a></li>
           <li><a href="/kontakt">Upute do salona</a></li>
         </ul>
       </div>

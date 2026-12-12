@@ -19,7 +19,7 @@ export const DEFAULT_SETTINGS = {
     // Što se traži na Google karti (naziv mjesta ili koordinate "43.38, 17.59")
     mapQuery: '43.372547, 17.604634', // Ivin salon (pin od Franje, 10. 12. 2026.)
     city: 'Široki Brijeg',
-    phone: '',
+    phone: '063 160 277', // Ivin broj (Franjo, 12. 12. 2026.)
     whatsapp: '',
     email: '',
     instagram: '',

@@ -360,7 +360,7 @@ function cancelRuleText() {
 // ---------- kontakt, galerija ----------
 function renderContact() {
   const b = state.config.business;
-  const tel = b.phone.replace(/[^\d+]/g, '');
+  const tel = b.phone.replace(/[^\d+]/g, '').replace(/^0(?=[1-9])/, '+387');
   const ICONS = {
     telefon: '<path d="M6 3h4l2 5-2.5 1.5a11 11 0 005 5L16 12l5 2v4a2 2 0 01-2 2A16 16 0 014 5a2 2 0 012-2z"/>',
     poruka: '<path d="M4 5h16v11H8l-4 4z"/>',
